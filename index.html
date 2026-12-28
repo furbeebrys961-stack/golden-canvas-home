@@ -189,6 +189,34 @@ async function uncompress(b,packet){
  if(result.byteLength!==length)throw Error("fflate length");
  return result.buffer
 }
+const sceneGzipSpec=Object.freeze({scene:[14522018,19458183,2819448595],"globe-03-idle":[188080,497280,3817771641],"globe-03-full":[1517647,4075956,4236219173]});
+let geometryCRC=null;
+function gzipCRC32(bytes){
+ if(!geometryCRC){geometryCRC=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let b=0;b<8;b++)c=(c&1?0xedb88320^(c>>>1):c>>>1);geometryCRC[i]=c>>>0}}
+ let c=0xffffffff;for(let i=0;i<bytes.length;i++)c=geometryCRC[(c^bytes[i])&255]^(c>>>8);return(c^0xffffffff)>>>0
+}
+async function gunzipGeometry(input,kind){
+ const spec=sceneGzipSpec[kind];if(!spec)throw Error("Unknown geometry "+kind);
+ const s=input instanceof Uint8Array?input:new Uint8Array(input),v=new DataView(s.buffer,s.byteOffset,s.byteLength);
+ // The 3 immutable source assets are each one gzip member with a 10-byte fixed header and 8-byte trailer.
+ // Reject other formats/lengths rather than forwarding a malformed stream to the raw bounded inflater.
+ if(s.length!==spec[0]||s[0]!==31||s[1]!==139||s[2]!==8||s[3]!==0||v.getUint32(s.length-4,true)!==spec[1]||v.getUint32(s.length-8,true)!==spec[2])throw Error("Geometry packet integrity: "+kind);
+ const started=performance.now();let path="native",out,reader;
+ if(typeof DecompressionStream==="function"&&typeof Blob.prototype.stream==="function"){
+  try{
+   reader=new Blob([s]).stream().pipeThrough(new DecompressionStream("gzip")).getReader();
+   out=await guard((async()=>{let b=new Uint8Array(spec[1]),n=0;for(;;){const r=await reader.read();if(r.done)break;b.set(r.value,n);n+=r.value.byteLength}if(n!==spec[1])throw Error("Geometry length "+kind);return b})(),"geometry-native-"+kind,20000,()=>{reader.cancel().catch(()=>{})})
+  }catch(e){if(reader)reader.cancel().catch(()=>{});out=null}
+ }
+ if(!out){
+  path="bundled-fflate";
+  const inflate=await guard(decoder,"geometry-inflater-"+kind,12000);
+  out=inflate(s.subarray(10,s.length-8),spec[1]);
+  if(out.byteLength!==spec[1]||gzipCRC32(out)!==spec[2])throw Error("Geometry CRC32 "+kind)
+ }
+ const info=window.__geometryInflateStats||(window.__geometryInflateStats=[]);info.push({kind,path,bytes:out.length,ms:performance.now()-started});if(info.length>12)info.shift();
+ return out.byteOffset===0&&out.byteLength===out.buffer.byteLength?out.buffer:out.buffer.slice(out.byteOffset,out.byteOffset+out.byteLength)
+}
 function model(){if(mod)return mod;mod=(async()=>{
  if(window.crypto&&window.crypto.subtle&&new Uint8Array(new Uint16Array([1]).buffer)[0]===1){
  const url=facts.bin.replace(/gift-model-[a-f0-9]+\.bin$/,"gift-full-0222c2618a7805.bin");
@@ -223,8 +251,8 @@ function reveal(kind){
 function fail(why){if(!boot||finished&&t.interactive)return;boot.classList.add('failed');mark("retry-offered");ev("entry:failed",why?.message||why||"加载失败");if(!watch)boot.querySelector("button").hidden=false}
 
 
-window.__goldBoot={times:t,bindDecoder,ev,guard,mark,texture,model,raw,facts,reveal,fail,clear(){mod=null;texs.clear();rawMap.clear()}};
+window.__goldBoot={times:t,bindDecoder,gunzipGeometry,ev,guard,mark,texture,model,raw,facts,reveal,fail,clear(){mod=null;texs.clear();rawMap.clear()}};
 if(boot){let poster=boot.querySelector('img');const ready=()=>{boot.classList.add('poster');mark('poster-decoded')};if(poster.complete&&poster.naturalWidth)ready();else poster.addEventListener('load',ready,{once:true})}
-let started=false;function start(){if(started)return;started=true;mark('requests-start');if((active||stage==='2')&&/^https?:$/.test(location.protocol)){texture(facts.w);texture(facts.r);texture(facts.s);model()}for(let u of ["/golden-canvas-home/assets-fast/entry-bridge-16a6e3d43cd60e.js", "/golden-canvas-home/assets-fast/entry-game-021b7452be48f6.js", "/golden-canvas-home/assets-fast/entry-diag-8643ab83cd7592.js"]){const sc=document.createElement('script');sc.async=false;sc.src=u;ev('script:start',name(u));sc.onload=()=>ev('script:load',name(u));sc.onerror=()=>{ev('script:error',name(u));if(!/entry-diag-/.test(u))fail('script '+name(u))};document.head.append(sc)}}
+let started=false;function start(){if(started)return;started=true;mark('requests-start');if((active||stage==='2')&&/^https?:$/.test(location.protocol)){texture(facts.w);texture(facts.r);texture(facts.s);model()}for(let u of ["/golden-canvas-home/assets-fast/entry-bridge-35d77391ea2ee2.js", "/golden-canvas-home/assets-fast/entry-game-021b7452be48f6.js", "/golden-canvas-home/assets-fast/entry-diag-8643ab83cd7592.js"]){const sc=document.createElement('script');sc.async=false;sc.src=u;ev('script:start',name(u));sc.onload=()=>ev('script:load',name(u));sc.onerror=()=>{ev('script:error',name(u));if(!/entry-diag-/.test(u))fail('script '+name(u))};document.head.append(sc)}}
 const po=boot?.querySelector('img');if(!active||!po||po.complete)start();else{po.addEventListener('load',start,{once:true});po.addEventListener('error',start,{once:true});setTimeout(start,1550)}
 })();</script></body></html>
