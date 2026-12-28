@@ -1,39 +1,91 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>沿着石板回家 · 网页内准备</title><style>
 *{box-sizing:border-box}html,body{margin:0;background:#251810;color:#f5e5c8;font-family:"Noto Serif SC","Songti SC",Georgia,serif}body{min-height:100vh;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}.card{width:min(100%,510px);text-align:center;border:1px solid #b6936050;padding:20px 20px 15px;border-radius:5px;background:linear-gradient(130deg,#39261c,#2a1c15)}h1{font-size:22px;letter-spacing:.18em;font-weight:400;margin:0 0 12px}p{font-size:12px;line-height:1.65;color:#e4d4b9;margin:7px 0}select,button,a{font:inherit;color:#f9ecd5;border:1px solid #d5b27e80;background:transparent;border-radius:4px;text-decoration:none;min-height:42px;padding:8px 12px;cursor:pointer}select{color:#fae5c7;background:#402e22;width:100%;max-width:300px}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.primary{background:#d7b17f;color:#26190f;border-color:#d7b17f}.secondary{font-size:12px;border:none}.secondary a{border:none;font-size:12px}button:disabled{opacity:.5;cursor:default}progress{width:100%;height:9px;accent-color:#e0b77f;margin-top:10px}#prepare-count{font-size:14px}#prepare-status{min-height:40px;word-break:break-word}#prepare-groups{font-size:11px;color:#c7b38f;line-height:1.5}textarea{width:100%;height:100px;color:#33251a;background:#f3e8d1}[hidden]{display:none!important}
-</style></head><body><main class="card"><h1>沿着石板回家</h1><p>先把画卷准备好，再慢慢拆开礼盒。<br>原始画质与声音不变，不需要安装应用。</p><label for="prepare-profile"><p>选择这次体验的画幅</p></label><select id="prepare-profile"><option value="landscape">横屏 · 原画</option><option value="portrait">竖屏 · 原画</option></select><progress id="prepare-bar" max="100" value="0" aria-label="资源准备进度"></progress><p id="prepare-count">正在检查网页准备能力…</p><p id="prepare-groups"></p><p id="prepare-status" role="status" aria-live="polite">若长期没有反应，建议从右上角菜单在系统浏览器打开。</p><div class="actions"><button class="primary" id="prepare-start" disabled>开始准备</button><button id="prepare-pause" hidden>暂停</button><button class="primary" id="prepare-play" hidden>进入礼盒</button></div><div class="actions secondary"><button id="prepare-copy">复制诊断</button><a id="prepare-direct" href="./index.html?check=1">直接尝试原版 · 联网</a></div><textarea id="prepare-report" hidden readonly></textarea><p>下载中断可继续。只有校验成功的部分计入进度。电视和水晶球可进入后联网按需准备。</p></main><script>
+</style></head><body><main class="card"><h1>沿着石板回家</h1><p>先把画卷准备好，再慢慢拆开礼盒。<br>原始画质与声音不变，不需要安装应用。</p><label for="prepare-profile"><p>选择这次体验的画幅</p></label><select id="prepare-profile"><option value="landscape">横屏 · 原画</option><option value="portrait">竖屏 · 原画</option></select><progress id="prepare-bar" max="100" value="0" aria-label="资源准备进度"></progress><p id="prepare-count">正在检查网页准备能力…</p><p id="prepare-groups"></p><p id="prepare-status" role="status" aria-live="polite">若长期没有反应，建议从右上角菜单在系统浏览器打开。</p><div class="actions"><button id="prepare-connect" hidden disabled>重新检查连接</button><button class="primary" id="prepare-start" disabled>开始准备</button><button id="prepare-pause" hidden>暂停</button><button class="primary" id="prepare-play" hidden>进入礼盒</button></div><div class="actions secondary"><button id="prepare-copy">复制诊断</button><a id="prepare-direct" href="./index.html?check=1">直接尝试原版 · 联网</a></div><textarea id="prepare-report" hidden readonly></textarea><p>下载中断可继续。只有校验成功的部分计入进度。电视和水晶球可进入后联网按需准备。</p></main><script>
 (function(){
 'use strict';
-const PROFILES={"landscape":{"version":"dfd9acc55fe9704721feff9fcb5c5c761e692c1c2b80bcc0ff0115d48c9dc446","entry":"play-c579a9218917f7.html","totalBytes":65520225,"count":69},"portrait":{"version":"53223d80e4d1c6d04d4eaa7db606c0d65e20f0fd26734717f7b20f32a807802e","entry":"play-39c30aee8ad3f7.html","totalBytes":51921163,"count":69}},SHELL='prepare-sw-b114dd2914309d.js',tag='gold-prepare-G-v1',$=id=>document.getElementById(id),start=$('prepare-start'),pause=$('prepare-pause'),play=$('prepare-play'),select=$('prepare-profile'),bar=$('prepare-bar'),status=$('prepare-status'),copy=$('prepare-copy'),group=$('prepare-groups'),direct=$('prepare-direct');
-let state=null,reg=null,busy=false,ready=false,profile=innerWidth>=innerHeight?'landscape':'portrait',checked=0,diagnosis={};
+const PROFILES={"landscape":{"version":"dfd9acc55fe9704721feff9fcb5c5c761e692c1c2b80bcc0ff0115d48c9dc446","entry":"play-c579a9218917f7.html","totalBytes":65520225,"count":69},"portrait":{"version":"53223d80e4d1c6d04d4eaa7db606c0d65e20f0fd26734717f7b20f32a807802e","entry":"play-39c30aee8ad3f7.html","totalBytes":51921163,"count":69}},SHELL='prepare-sw-fe49b944141542.js',tag='gold-prepare-G-v1',$=id=>document.getElementById(id),start=$('prepare-start'),pause=$('prepare-pause'),play=$('prepare-play'),select=$('prepare-profile'),bar=$('prepare-bar'),status=$('prepare-status'),copy=$('prepare-copy'),group=$('prepare-groups'),direct=$('prepare-direct');
+let state=null,reg=null,pollPending=false,userActionBusy=null,initialized=false,ready=false,profile=innerWidth>=innerHeight?'landscape':'portrait',checkedProfile=null,generation=0,passiveVersion=0,diagnosis={};
 const mb=n=>(n/1000000).toFixed(2)+' MB';
 const notice=s=>status.textContent=s;
-const timeout=(p,ms,msg)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error(msg)),ms))]);
-function rpc(type,payload={},ms=25000){const sw=navigator.serviceWorker.controller;if(!sw)return Promise.reject(Error('网页准备引擎未控制此页'));return new Promise((yes,no)=>{let c=new MessageChannel,tm=setTimeout(()=>{c.port1.close();no(Error('准备引擎等待超时'))},ms);c.port1.onmessage=e=>{clearTimeout(tm);c.port1.close();if(e.data?.ok)yes(e.data);else no(Error(e.data?.message||e.data?.error||'准备操作失败'))};sw.postMessage({type,...payload},[c.port2])})}
-function paint(s){state=s;ready=s.ready&&!s.running&&s.activeProfile===profile;const total=s.totalBytes||PROFILES[profile].totalBytes,verified=s.verifiedBytes||0,ratio=total?Math.min(100,verified/total*100):0;bar.value=ratio;$('prepare-count').textContent=mb(verified)+' / '+mb(total)+' · '+ratio.toFixed(1)+'%';group.textContent=Object.entries(s.groups||{}).map(([k,v])=>({core:'礼盒与信纸',movie:'画卷影片',world:'庭院与声音'}[k]||k)+' '+mb(v.verified)+' / '+mb(v.total)).join('　');
+const timeout=(p,ms,msg)=>new Promise((yes,no)=>{const tm=setTimeout(()=>no(Error(msg)),ms);Promise.resolve(p).then(v=>{clearTimeout(tm);yes(v)},e=>{clearTimeout(tm);no(e)})});
+function rpc(type,payload={},ms=25000){const sw=navigator.serviceWorker?.controller;if(!sw||sw.scriptURL!==new URL(SHELL,location.href).href)return Promise.reject(Error('网页准备引擎未控制此页'));return new Promise((yes,no)=>{let c=new MessageChannel,tm=setTimeout(()=>{c.port1.close();no(Error('准备引擎等待超时'))},ms);c.port1.onmessage=e=>{clearTimeout(tm);c.port1.close();if(e.data?.ok)yes(e.data);else no(Error(e.data?.message||e.data?.error||'准备操作失败'))};sw.postMessage({type,...payload},[c.port2])})}
+function paint(s){state=s;if(!selectedMatches(s))checkedProfile=null;ready=isReady(s);const total=s.totalBytes||PROFILES[profile].totalBytes,verified=s.verifiedBytes||0,ratio=total?Math.min(100,verified/total*100):0;bar.value=ratio;$('prepare-count').textContent=mb(verified)+' / '+mb(total)+' · '+ratio.toFixed(1)+'%';group.textContent=Object.entries(s.groups||{}).map(([k,v])=>({core:'礼盒与信纸',movie:'画卷影片',world:'庭院与声音'}[k]||k)+' '+mb(v.verified)+' / '+mb(v.total)).join('　');
  const current=s.current?(' · 当前分段已接收 '+mb(s.receivedBytes||0)):'';
  notice(s.error?'未准备完成：'+s.error:ready?'原始必要资源已经校验，可进入礼盒。':s.running?(s.detail||'正在准备')+current:(s.detail||'轻点开始，已校验部分会自动保留'));
- start.disabled=!!s.running;start.textContent=verified?'继续准备':'开始准备';pause.hidden=!s.running;play.hidden=!ready;select.disabled=!!s.running}
-async function change(){if(busy)return;busy=true;try{profile=select.value;paint(await rpc('CHECK',{profile}));checked++}catch(e){notice(e.message+'；直接原版入口仍可使用。')}finally{busy=false}}
-async function poll(){if(busy||!reg)return;busy=true;try{paint(await rpc('STATUS'))}catch(e){notice(e.message+'；可重新进入准备页查看已保存部分')}finally{busy=false}}
-async function verifyAndPlay(){if(busy||!ready)return;if((profile==='landscape')!==(innerWidth>=innerHeight)){notice(profile==='landscape'?'请先横屏，再轻点进入礼盒。':'请先竖屏，再轻点进入礼盒。');return}busy=true;play.disabled=true;notice('正在确认所有本地资源，稍候…');try{let s=await rpc('VERIFY',{},180000);if(!s.ready)throw Error('存在未完成资源');let u=new URL(s.entry,location.href);u.searchParams.set('__goldPack',s.version);u.searchParams.set('frame',profile);location.href=u.href}catch(e){notice(e.message+'；请继续准备。');play.disabled=false;await poll()}finally{busy=false}}
-start.onclick=async()=>{if(busy)return;busy=true;try{if(!checked){paint(await rpc('CHECK',{profile}));checked++}paint(await rpc('START'))}catch(e){notice(e.message)}finally{busy=false}};
-pause.onclick=async()=>{if(busy)return;busy=true;try{paint(await rpc('PAUSE'))}catch(e){notice(e.message)}finally{busy=false}};
-play.onclick=verifyAndPlay;select.onchange=change;select.value=profile;
+ start.textContent=verified?'继续准备':'开始准备';controls()}
+
+function selectedMatches(s,p=profile){const v=PROFILES[p];return !!v&&!!s&&s.activeProfile===p&&s.version===v.version&&s.entry===v.entry}
+function isReady(s,p=profile){const v=PROFILES[p];return selectedMatches(s,p)&&!!s.ready&&!s.running&&s.totalBytes===v.totalBytes&&s.verifiedBytes===v.totalBytes&&Number.isSafeInteger(s.totalBlocks)&&s.totalBlocks>0&&s.verifiedBlocks===s.totalBlocks}
+function controls(){const running=!!state?.running,locked=!initialized||!!userActionBusy;start.disabled=locked||running;pause.hidden=!running;pause.disabled=locked;play.hidden=!ready;play.disabled=locked;select.disabled=locked||running}
+function beginAction(kind,message){if(!initialized||userActionBusy)return null;const id=++generation;userActionBusy={id,kind};controls();notice(message);return id}
+function endAction(id){if(userActionBusy?.id===id){userActionBusy=null;controls()}}
+function passiveTicket(){return {generation,selection:profile,serial:++passiveVersion,allowed:!userActionBusy}}
+function passiveCurrent(t){return t.allowed&&initialized&&!userActionBusy&&t.generation===generation&&t.selection===profile&&t.serial===passiveVersion}
+async function checkSelection(){const s=await rpc('CHECK',{profile});if(!selectedMatches(s))throw Error('画幅准备状态不匹配，请重新检查');checkedProfile=profile;paint(s)}
+async function change(){const next=select.value;if(!initialized||userActionBusy||state?.running||!PROFILES[next]){select.value=profile;return}if(next===profile)return;
+ const id=beginAction('check','正在检查新画幅已保存的资源…');if(id===null)return;profile=next;checkedProfile=null;state=null;ready=false;bar.value=0;$('prepare-count').textContent='正在核对已保存的资源…';group.textContent='';controls();
+ try{await checkSelection()}catch(e){notice(e.message+'；请重新准备。')}finally{endAction(id)}
+}
+async function poll(){if(pollPending||userActionBusy||!reg||!initialized)return;pollPending=true;const t=passiveTicket();try{let s=await rpc('STATUS');if(passiveCurrent(t))paint(s)}catch(e){if(passiveCurrent(t))notice(e.message+'；可重新进入准备页查看已保存部分')}finally{pollPending=false}}
+async function verifyAndPlay(){if(userActionBusy||!initialized||!ready)return;if((profile==='landscape')!==(innerWidth>=innerHeight)){generation++;notice(profile==='landscape'?'请先横过手机，再进入礼盒。':'请先竖起手机，再进入礼盒。');return}
+ const id=beginAction('verify','正在确认所有必要资源，请稍候');if(id===null)return;let leaving=false;try{const p=profile,s=await rpc('VERIFY',{},180000);if(submittedMismatch(id,p,s))throw Error('仍有未校验资源或画幅版本不匹配');let u=new URL(s.entry,location.href);u.searchParams.set('__goldPack',s.version);u.searchParams.set('frame',p);location.href=u.href;leaving=true}
+ catch(e){ready=false;if(state)state={...state,ready:false};notice(e.message+'；请重新准备。')}finally{if(!leaving)endAction(id)}
+}
+function submittedMismatch(id,p,s){return userActionBusy?.id!==id||p!==profile||!isReady(s,p)}
+start.onclick=async()=>{if(!initialized||userActionBusy||state?.running)return;const id=beginAction('start','正在开始准备…');if(id===null)return;try{if(checkedProfile!==profile)await checkSelection();const s=await rpc('START');if(!selectedMatches(s))throw Error('准备状态画幅不匹配');paint(s)}catch(e){notice(e.message)}finally{endAction(id)}};
+pause.onclick=async()=>{if(!initialized||userActionBusy||!state?.running)return;const id=beginAction('pause','正在暂停，已校验资源会保留…');if(id===null)return;try{paint(await rpc('PAUSE'))}catch(e){notice(e.message)}finally{endAction(id)}};
+play.onclick=verifyAndPlay;select.onchange=change;select.value=profile;controls();
 copy.onclick=async()=>{let report=JSON.stringify({kind:'page-prepare-local-only',url:location.origin+location.pathname,ua:navigator.userAgent,viewport:[innerWidth,innerHeight,devicePixelRatio],profile,capabilities:diagnosis,state,storage:await navigator.storage?.estimate?.().catch(()=>null)},null,2);try{await navigator.clipboard.writeText(report);copy.textContent='已复制'}catch{let t=$('prepare-report');t.hidden=false;t.value=report;t.focus();t.select()}};
 function webpProbe(){return timeout(new Promise(r=>{let im=new Image;im.onload=()=>r(im.width===1);im.onerror=()=>r(false);im.src='data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA4AAAAvAAAAAAcQEf0PRET/Aw=='}),2200,'WebP能力检查超时')}
 function gpuProbe(){try{let c=document.createElement('canvas');c.width=c.height=1;let g=c.getContext('webgl2');let ok=!!g&&!g.isContextLost();if(g)g.getExtension('WEBGL_lose_context')?.loseContext();return ok}catch{return false}}
-(async()=>{start.disabled=true;play.hidden=true;diagnosis={secure:window.isSecureContext,sw:!!(navigator.serviceWorker&&typeof navigator.serviceWorker.register==='function'),cache:!!(window.caches&&typeof window.caches.open==='function'),sha:!!(window.crypto&&window.crypto.subtle&&typeof window.crypto.subtle.digest==='function'),webgl2:gpuProbe(),weakref:typeof WeakRef==='function',finalization:typeof FinalizationRegistry==='function',webp:await webpProbe().catch(()=>false)};
- if(!diagnosis.webgl2||!diagnosis.weakref||!diagnosis.finalization||!diagnosis.webp){notice('当前浏览器缺少原画3D运行能力。请用系统 Safari / Chrome 打开此链接后准备；保留原画，不提供假礼盒。');start.disabled=true;return}
- if(!diagnosis.secure||!diagnosis.sw||!diagnosis.cache||!diagnosis.sha){notice('当前浏览器不能可靠保存并校验网页资源。请用系统 Safari / Chrome 打开；不会要求安装应用。');return}
- try{
-  if(navigator.serviceWorker.controller&&/\/pack-sw\.js(?:\?|$)/.test(navigator.serviceWorker.controller.scriptURL))throw Error('此站还在使用旧离线包，请使用新的准备网址');const expectedWorker=new URL(SHELL,location.href).href,previous=await navigator.serviceWorker.getRegistration('./');reg=previous?.active?.scriptURL===expectedWorker?previous:await timeout(navigator.serviceWorker.register('./'+SHELL,{scope:'./',updateViaCache:'none'}),15000,'准备引擎启动超时');
-  await timeout(navigator.serviceWorker.ready,15000,'准备引擎未激活');
-  const correct=()=>navigator.serviceWorker.controller&&navigator.serviceWorker.controller.scriptURL.endsWith('/'+SHELL); if(!correct())await timeout(new Promise(r=>{let fn=()=>{if(correct()){navigator.serviceWorker.removeEventListener('controllerchange',fn);r()}};navigator.serviceWorker.addEventListener('controllerchange',fn);fn()}),15000,'准备引擎未控制此页');
-  const probe=await timeout(fetch(new URL('__gold-prepared__/probe',location.href),{cache:'no-store'}),5000,'本地缓存通道未收到回应');if(!probe.ok||await probe.text()!==tag)throw Error('本地准备通道验证失败');
-  await rpc('PROBE');
-  let s=await rpc('STATUS');if(s.running&&s.activeProfile){profile=s.activeProfile;select.value=profile;paint(s);checked++}else{paint(await rpc('CHECK',{profile}));checked++}
-  setInterval(poll,900);window.addEventListener('online',poll);document.addEventListener('visibilitychange',()=>rpc('VISIBILITY',{hidden:document.hidden}).then(paint).catch(()=>{}));
- }catch(e){diagnosis.initialError=e.message;notice(e.message+'。当前内置浏览器可切换系统浏览器；也可直接打开原版联网体验。');start.disabled=true}
-})().catch(e=>{diagnosis.initialError=String(e);notice('无法启动网页内准备。请打开系统浏览器。')});
+
+const expectedWorker=new URL(SHELL,location.href).href,connectionButton=$('prepare-connect');
+let connectionFlight=null,registrationFlight=null,queuedConnection=false,queuedRegistration=false,registrationAttempts=0,slowConnection=false,closedConnection=false,slowTimer=null,lastConnectionError='';
+const watchedRegs=new WeakSet,watchedWorkers=new WeakSet;
+const correctController=()=>navigator.serviceWorker?.controller?.scriptURL===expectedWorker;
+function connectionMessage(message,showButton=true){if(initialized)return;notice(message);connectionButton.hidden=!showButton;connectionButton.disabled=!!connectionFlight;controls()}
+function waitingConnection(){if(lastConnectionError){connectionMessage(lastConnectionError+'；请重新检查连接，或用系统 Safari / Chrome 打开本链接。');return}
+ connectionMessage(slowConnection?'连接较慢，仍在等待准备引擎。已保存资源不会丢失，可重新检查连接。':'正在连接网页准备引擎…',slowConnection)}
+function watchWorker(worker){if(!worker||watchedWorkers.has(worker))return;watchedWorkers.add(worker);worker.addEventListener?.('statechange',()=>{if(worker.scriptURL===expectedWorker&&worker.state==='redundant')lastConnectionError='准备引擎安装中断';requestConnection(false)})}
+function watchRegistration(r){if(!r)return;reg=r;for(const w of [r.installing,r.waiting,r.active])watchWorker(w);if(watchedRegs.has(r))return;watchedRegs.add(r);r.addEventListener?.('updatefound',()=>{watchRegistration(r);requestConnection(false)})}
+function hasExpected(r){return !!r&&[r.installing,r.waiting,r.active].some(w=>w?.scriptURL===expectedWorker&&w.state!=='redundant')}
+function startRegistration(){if(registrationFlight||registrationAttempts>=3)return;registrationAttempts++;lastConnectionError='';let pending;
+ try{pending=Promise.resolve(navigator.serviceWorker.register('./'+SHELL,{scope:'./',updateViaCache:'none'}))}catch(e){pending=Promise.reject(e)}
+ registrationFlight=pending;pending.then(r=>{watchRegistration(r)},e=>{lastConnectionError=String(e?.message||e);diagnosis.initialError=lastConnectionError}).finally(()=>{if(registrationFlight===pending)registrationFlight=null;requestConnection(false)}).catch(()=>{})
+}
+async function confirmConnection(){const controller=navigator.serviceWorker.controller,assertController=()=>{if(!controller||controller!==navigator.serviceWorker.controller||!correctController())throw Error('准备引擎版本正在切换，请重新检查连接')};assertController();
+ const ctl=new AbortController,tm=setTimeout(()=>ctl.abort(),5000);
+ try{const response=await fetch(new URL('__gold-prepared__/probe',location.href),{cache:'no-store',signal:ctl.signal});if(!response.ok||await response.text()!==tag)throw Error('本地准备通道验证失败')}finally{clearTimeout(tm)}assertController();
+ await rpc('PROBE');assertController();
+ const s=await rpc('STATUS');assertController();if(s.running&&s.activeProfile&&PROFILES[s.activeProfile]){profile=s.activeProfile;select.value=profile;if(!selectedMatches(s))throw Error('已准备画幅版本不匹配');checkedProfile=profile;paint(s)}else await checkSelection();
+ assertController();initialized=true;lastConnectionError='';delete diagnosis.initialError;clearTimeout(slowTimer);connectionButton.hidden=true;connectionButton.disabled=true;controls()
+ setInterval(poll,900);document.addEventListener('visibilitychange',()=>{const t=passiveTicket();rpc('VISIBILITY',{hidden:document.hidden}).then(s=>{if(passiveCurrent(t))paint(s)}).catch(()=>{})})
+}
+function requestConnection(allowRegister=false){if(initialized||closedConnection)return Promise.resolve();if(connectionFlight){queuedConnection=true;queuedRegistration=queuedRegistration||allowRegister;return connectionFlight}
+ const flight=Promise.resolve().then(async()=>{
+  try{
+   if(navigator.serviceWorker.controller&&/\/pack-sw\.js(?:\?|$)/.test(navigator.serviceWorker.controller.scriptURL)){closedConnection=true;connectionMessage('本站仍在使用旧离线包，请使用新的准备网址。',false);return}
+   const existing=await timeout(navigator.serviceWorker.getRegistration('./'),6000,'读取准备引擎连接超时');reg=existing||null;watchRegistration(existing);
+   if(correctController()){await confirmConnection();return}
+   if(registrationFlight||hasExpected(existing)){lastConnectionError='';waitingConnection();return}
+   if(allowRegister&&registrationAttempts<3){startRegistration();waitingConnection();return}
+   connectionMessage((lastConnectionError||'准备引擎尚未连接')+'；请重新检查连接，或用系统 Safari / Chrome 打开本链接。')
+  }catch(e){lastConnectionError=String(e?.message||e);diagnosis.initialError=lastConnectionError;connectionMessage(lastConnectionError+'；可重新检查连接，也可直接打开原版联网体验。')}
+ });
+ connectionFlight=flight;connectionButton.disabled=true;
+ flight.finally(()=>{if(connectionFlight!==flight)return;connectionFlight=null;connectionButton.disabled=initialized||closedConnection;if(queuedConnection){const allow=queuedRegistration;queuedConnection=queuedRegistration=false;if(!initialized&&!closedConnection)requestConnection(allow)}}).catch(()=>{});
+ return flight
+}
+connectionButton.onclick=()=>{if(!initialized&&!closedConnection&&!connectionFlight)requestConnection(true)};
+function onControllerChange(){if(initialized&&!correctController()){initialized=false;closedConnection=true;generation++;userActionBusy=null;ready=false;controls();connectionMessage('准备引擎版本已更新，请重新打开当前网址。',false);return}requestConnection(false)}
+(async()=>{controls();diagnosis={secure:window.isSecureContext,sw:!!(navigator.serviceWorker&&typeof navigator.serviceWorker.register==='function'),cache:!!(window.caches&&typeof window.caches.open==='function'),sha:!!(window.crypto&&window.crypto.subtle&&typeof window.crypto.subtle.digest==='function'),webgl2:gpuProbe(),weakref:typeof WeakRef==='function',finalization:typeof FinalizationRegistry==='function',webp:await webpProbe().catch(()=>false)};
+ if(!diagnosis.webgl2||!diagnosis.weakref||!diagnosis.finalization||!diagnosis.webp){notice('当前浏览器缺少原画3D运行能力。请用系统 Safari / Chrome 打开此链接后准备；不会替换原画或降低画质。');return}
+ if(!diagnosis.secure||!diagnosis.sw||!diagnosis.cache||!diagnosis.sha){notice('当前浏览器不能可靠缓存和校验网页资源。请用系统 Safari / Chrome 打开，不需要安装应用。');return}
+ // Subscribe before registration. A slow registration or installation remains recoverable.
+ navigator.serviceWorker.addEventListener('controllerchange',onControllerChange);window.addEventListener('online',()=>{if(initialized)poll();else requestConnection(true)});
+ slowTimer=setTimeout(()=>{if(!initialized&&!closedConnection){slowConnection=true;waitingConnection()}},15000);
+ await requestConnection(true)
+})().catch(e=>{diagnosis.initialError=String(e);connectionMessage('无法继续连接网页准备引擎，可重新检查连接或切换系统浏览器。')});
+
 })();
 </script></body></html>

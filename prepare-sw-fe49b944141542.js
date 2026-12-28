@@ -1,0 +1,169 @@
+'use strict';
+importScripts('./prepare-core-dfa984b7f817ba.js');
+const C=self.GoldPackCore,BASE=self.registration.scope,PROFILES={"landscape":{"version":"dfd9acc55fe9704721feff9fcb5c5c761e692c1c2b80bcc0ff0115d48c9dc446","entry":"play-c579a9218917f7.html","totalBytes":65520225,"count":69},"portrait":{"version":"53223d80e4d1c6d04d4eaa7db606c0d65e20f0fd26734717f7b20f32a807802e","entry":"play-39c30aee8ad3f7.html","totalBytes":51921163,"count":69}},TAG='gold-prepare-G-v1',META=TAG+'-meta-'+new URL(BASE).pathname,DATA=TAG+'-blocks-'+new URL(BASE).pathname;
+const key=s=>new URL('__gold-prepared__/'+s,BASE).href,blockKey=b=>key('block/'+b.sha256);const SHELL=TAG+'-shell-'+self.location.pathname;
+const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+const json=x=>new Response(JSON.stringify(x),{headers:{'Content-Type':'application/json'}});
+const result=(text,status=503)=>new Response(text,{status,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
+let task=null,controller=null,candidate=null,details='',error='',current=null,hidden=false,byVersion=new Map,optionalJobs=new Map;
+function abortIf(s){if(s?.aborted)throw new DOMException('Paused','AbortError')}
+async function readMeta(k){const r=await(await caches.open(META)).match(key(k));return r?await r.json():null}
+async function writeMeta(k,v){await(await caches.open(META)).put(key(k),json(v))}
+function installManifest(m,strict=false){C.validate(m,BASE);if(strict&&(PROFILES[m.profile]?.version!==m.version||PROFILES[m.profile]?.entry!==m.entry))throw Error('准备清单版本不匹配');m.byURL=new Map([...m.files,...m.optional].map(f=>[C.resolvePath(f.path,BASE),{f,optional:m.optional.includes(f)}]));byVersion.set(m.version,m);return m}
+async function loadVersion(v){if(!/^[a-f0-9]{64}$/.test(v||''))return null;if(byVersion.has(v))return byVersion.get(v);let m=await readMeta('manifest/'+v);return m?installManifest(m):null}
+async function check(profile){if(!PROFILES[profile])throw Error('未知画幅');let v=PROFILES[profile].version,m=await loadVersion(v);if(!m){const mu=new URL('prepare-manifest-'+profile+'.json',BASE);let r;try{r=await fetch(mu,{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error("manifest HTTP "+r.status)}catch(e){r=await(await caches.open(SHELL)).match(mu.href);if(!r)throw e}let raw=await r.json();m=installManifest(raw,true);delete raw.byURL;await writeMeta('manifest/'+v,raw);m.byURL=new Map([...m.files,...m.optional].map(f=>[C.resolvePath(f.path,BASE),{f,optional:m.optional.includes(f)}]))}candidate=v;await writeMeta('candidate',{version:v});return m}
+async function selected(){let v=candidate||(await readMeta('candidate'))?.version;return loadVersion(v)}
+async function measure(m){let groups={},bytes=0,blocks=0,totalBlocks=0;if(!m)return{bytes,blocks,totalBlocks,groups,complete:false};const cache=await caches.open(DATA),keys=new Set((await cache.keys()).map(r=>r.url));for(const f of m.files){const g=groups[f.group]||(groups[f.group]={total:0,verified:0});g.total+=f.size;for(const b of f.blocks){totalBlocks++;if(keys.has(blockKey(b))){blocks++;bytes+=b.size;g.verified+=b.size}}}return{bytes,blocks,totalBlocks,groups,complete:blocks===totalBlocks}}
+async function status(){let m=await selected(),p=await measure(m),verified=!!m&&p.complete&&!!await readMeta('complete/'+m.version),profile=m?.profile||null;return{running:!!task,error,detail:details,verifiedBytes:p.bytes,receivedBytes:current?.received||0,current:current?.path||'',totalBytes:m?.totalBytes||0,verifiedBlocks:p.blocks,totalBlocks:p.totalBlocks,groups:p.groups,ready:verified&&!task,version:m?.version||null,activeProfile:profile,entry:m?.entry||null,workerTag:TAG}}
+async function verifyBlock(cache,b){const r=await cache.match(blockKey(b));if(!r)return null;const bytes=await r.arrayBuffer();if(bytes.byteLength!==b.size||await digest(bytes)!==b.sha256){await cache.delete(blockKey(b));return null}return new Uint8Array(bytes)}
+async function saveBlock(cache,b,bytes){if(bytes.byteLength!==b.size||await digest(bytes)!==b.sha256)throw Error('资源SHA校验不符，未保存');await cache.put(blockKey(b),new Response(bytes,{headers:{'Content-Type':'application/octet-stream','Content-Length':String(b.size)}}))}
+
+// Exactly these local HTML leaves can have a provider's clean-URL alias.
+// Never follow a Location header: retry only the equivalent constructed URL.
+function canonicalHTMLURL(value){
+ const u=new URL(value,BASE),b=new URL(BASE);
+ if(u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return null;
+ const rel=u.pathname.slice(b.pathname.length);
+ if(!/^(?:prepare|play-[a-f0-9]{14})(?:\.html)?$/.test(rel))return null;
+ return new URL(rel.endsWith('.html')?rel:rel+'.html',BASE).href
+}
+async function fetchExact(value,options={}){
+ const url=new URL(value,BASE),canonical=canonicalHTMLURL(url.href);
+ if(!canonical)return fetch(url.href,{...options,redirect:'error'});
+ let r=await fetch(url.href,{...options,redirect:'manual'});
+ if(r.type==='opaqueredirect'||[301,302,303,307,308].includes(r.status)){
+  const alt=new URL(url.href);
+  alt.pathname=alt.pathname.endsWith('.html')?alt.pathname.slice(0,-5):alt.pathname+'.html';
+  if(canonicalHTMLURL(alt.href)!==canonical||alt.search!==url.search)throw Error('Invalid HTML alias');
+  r=await fetch(alt.href,{...options,redirect:'error'})
+ }
+ if(!r.url||canonicalHTMLURL(r.url)!==canonical||new URL(r.url).search!==url.search)throw Error('Unexpected HTML alias response');
+ return r
+}
+
+// Only the two verified public sites and immutable SHA-addressed static chunks.
+// Never follow an alternate redirect or accept opaque/non-CORS data.
+const MIRROR_SCOPES=['https://furbeebrys961-stack.github.io/golden-canvas-home/','https://golden-canvas-home.pages.dev/golden-canvas-home/'];
+function mirrorChunkURL(b){
+ const index=MIRROR_SCOPES.indexOf(BASE);
+ if(index<0||!b||!Number.isSafeInteger(b.size)||b.size<1||b.size>2097152||!(/^[a-f0-9]{64}$/).test(b.sha256||'')||b.chunk!=='prepare-chunks/'+b.sha256+'.bin')return null;
+ return C.resolvePath(b.chunk,MIRROR_SCOPES[1-index])
+}
+async function networkRead(fn){
+ try{return await fn()}catch(e){
+  if(e?.name==='TypeError'||e?.name==='NetworkError'){const failure=Error(String(e?.message||e));failure.transport=true;throw failure}
+  throw e
+ }
+}
+async function controlled(url,signal,consume,tracked,headers=new Headers(),mirror=false){
+ abortIf(signal);const ctl=new AbortController;let last=Date.now(),timed=false,limit=20000;
+ const pause=()=>ctl.abort();signal?.addEventListener('abort',pause,{once:true});
+ const tick=setInterval(()=>{if(Date.now()-last>limit){timed=true;ctl.abort()}},1000);
+ const advance=n=>{last=Date.now();if(tracked&&current)current.received=n};
+ try{const r=await networkRead(()=>mirror?fetch(url,{signal:ctl.signal,headers,cache:'no-store',mode:'cors',credentials:'omit',redirect:'error'}):fetchExact(url,{signal:ctl.signal,headers,cache:'no-store',credentials:'same-origin'}));last=Date.now();if(mirror&&(r.type!=='cors'||r.status!==200||r.url!==url||r.redirected)){try{await r.body?.cancel()}catch{}throw Error('Alternate response not verified')};return await consume(r,ctl.signal,advance,()=>{limit=120000})}
+ catch(e){ctl.abort();if(timed){const z=Error('20秒无下载进度，已保留校验分块；轻点继续');z.stall=true;throw z}throw e}
+ finally{clearInterval(tick);signal?.removeEventListener('abort',pause)}
+}
+async function readExact(r,size,signal,advance,noStream){
+ const out=new Uint8Array(size);let n=0;const reader=r.body?.getReader?.();
+ if(!reader){noStream();const a=new Uint8Array(await networkRead(()=>r.arrayBuffer()));abortIf(signal);if(a.length!==size)throw Error('资源长度错误');advance(a.length);return a}
+ try{while(true){abortIf(signal);const v=await networkRead(()=>reader.read());if(v.done)break;if(!v.value?.length)continue;if(n+v.value.length>size)throw Error('资源超过清单长度');out.set(v.value,n);n+=v.value.length;advance(n)}if(n!==size)throw Error('下载中断（'+n+'/'+size+'）');return out}finally{try{await reader.cancel()}catch{}}
+}
+async function consumeWhole(r,cache,f,signal,advance,noStream){
+ const reader=r.body?.getReader?.();
+ if(!reader){noStream();let bytes=new Uint8Array(await r.arrayBuffer());abortIf(signal);if(bytes.length!==f.size)throw Error('资源长度错误');for(const b of f.blocks){abortIf(signal);await saveBlock(cache,b,bytes.subarray(b.offset,b.offset+b.size))}advance(bytes.length);return}
+ let i=0,w=0,n=0,buf=new Uint8Array(f.blocks[0].size);
+ try{for(;;){abortIf(signal);const z=await reader.read();if(z.done)break;if(!z.value?.length)continue;n+=z.value.length;if(n>f.size)throw Error('资源超过清单长度');advance(n);let off=0;while(off<z.value.length){if(i>=f.blocks.length)throw Error('资源超出分块数');const b=f.blocks[i],len=Math.min(b.size-w,z.value.length-off);buf.set(z.value.subarray(off,off+len),w);off+=len;w+=len;if(w===b.size){abortIf(signal);await saveBlock(cache,b,buf);i++;w=0;if(i<f.blocks.length)buf=new Uint8Array(f.blocks[i].size)}}}if(n!==f.size||i!==f.blocks.length)throw Error('整文件下载中断')}finally{try{await reader.cancel()}catch{}}
+}
+async function getBlock(cache,f,i,signal,tracked,mirror=null){
+ const b=f.blocks[i],headers=new Headers;if(mirror&&mirror!==mirrorChunkURL(b))throw Error('Unsafe alternate chunk');const url=mirror||C.resolvePath(b.chunk||f.path,BASE);let ranged=!b.chunk&&f.blocks.length>1;
+ if(ranged)headers.set('Range','bytes='+b.offset+'-'+(b.offset+b.size-1));
+ return controlled(url,signal,async(r,ss,advance,noStream)=>{
+ if(ranged&&r.status===200){await consumeWhole(r,cache,f,ss,advance,noStream);return true}
+ if(ranged){const m=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(r.headers.get('Content-Range')||'');if(r.status!==206||!m||+m[1]!==b.offset||+m[2]!==b.offset+b.size-1||+m[3]!==f.size)throw Error('区间响应不符：HTTP '+r.status)}
+ else if(r.status!==200)throw Error('资源 HTTP '+r.status);
+ await saveBlock(cache,b,await readExact(r,b.size,ss,advance,noStream));return false
+ },tracked,headers,!!mirror)
+}
+async function verifyFile(cache,f,signal){let whole=new Uint8Array(f.size);for(const b of f.blocks){abortIf(signal);let bytes=await verifyBlock(cache,b);if(!bytes)throw Error('资源已缺失，继续准备即可：'+f.path);whole.set(bytes,b.offset)}if(await digest(whole)!==f.sha256)throw Error('完整文件SHA校验不符：'+f.path)}
+async function ensureFile(cache,f,signal,tracked){for(let i=0;i<f.blocks.length;i++){abortIf(signal);if(await verifyBlock(cache,f.blocks[i]))continue;if(tracked)current={path:f.path,received:0};let whole=false,mirrorTried=false,mirrorFailed=false;const alternate=tracked?mirrorChunkURL(f.blocks[i]):null;
+ for(let a=0;a<2;a++){try{whole=await getBlock(cache,f,i,signal,tracked);break}catch(e){
+  abortIf(signal);
+  if(alternate&&!mirrorTried&&(e.stall||e.transport)){
+   mirrorTried=true;const prior=details;if(current)current.received=0;details=prior+' \u00b7 \u6b63\u5728\u5c1d\u8bd5\u5907\u7528\u4e0b\u8f7d\u7ebf\u8def';
+   try{whole=await getBlock(cache,f,i,signal,tracked,alternate);break}
+   catch(backupError){abortIf(signal);mirrorFailed=true}
+   finally{details=prior}
+  }
+  if(e.stall||a){if(mirrorFailed){const z=Error(String(e?.message||e)+'\uff1b\u5907\u7528\u7ebf\u8def\u4e5f\u4e0d\u53ef\u7528\uff0c\u8bf7\u70b9\u7ee7\u7eed');throw z}throw e}
+  if(tracked&&current)current.received=0;await new Promise(r=>setTimeout(r,600));abortIf(signal)
+ }}
+ if(tracked)current=null;if(whole)break}await verifyFile(cache,f,signal)}
+async function run(signal){let m=await selected();if(!m)throw Error('请先选择画幅');const cache=await caches.open(DATA);for(let i=0;i<m.files.length;i++){abortIf(signal);details='准备 '+(i+1)+'/'+m.files.length+'：'+m.files[i].path;await ensureFile(cache,m.files[i],signal,true)}
+ abortIf(signal);details='最终确认原始资源…';if(!(await measure(m)).complete)throw Error('必要资源不齐，不能开始');await writeMeta('complete/'+m.version,{time:Date.now()});details='必要资源全部校验，通过后可进入原画卷'}
+function start(){if(task)return task;controller=new AbortController;error='';details='正在检查已保存分块…';task=run(controller.signal).catch(e=>{if(e?.name==='AbortError'){details='已暂停，校验完成的资源会保留'}else{error=e?.name==='QuotaExceededError'?'设备网页存储不足，释放空间或更换系统浏览器后继续':String(e?.message||e);details='准备未结束，已校验部分保留'}}).finally(()=>{task=null;controller=null;current=null});return task}
+async function verifyActive(){const m=await selected();if(!m)throw Error('没有选定画幅');const cache=await caches.open(DATA);for(const f of m.files){await verifyFile(cache,f,null)}if(!(await measure(m)).complete)throw Error('准备不完整');await writeMeta('complete/'+m.version,{time:Date.now()})}
+async function installShell(){
+ const r=await fetch(new URL("prepare-shell-l3.json",BASE),{cache:"no-store",credentials:"same-origin",redirect:"error"});
+ if(!r.ok)throw Error("准备入口清单 HTTP "+r.status);
+ const m=await r.json(),me=new URL(self.location.href).pathname.split("/").pop();
+ if(m.worker!==me||!Array.isArray(m.files)||m.files.length!==4)throw Error("准备入口版本错配");
+ const cache=await caches.open(SHELL);
+ for(const f of m.files){
+  if(!/^prepare(?:\.html|-ui-[a-f0-9]{14}\.js|-core-[a-f0-9]{14}\.js|-manifest-(?:landscape|portrait)\.json)$/.test(f.path)||!Number.isSafeInteger(f.size)||f.size<=0||f.size>1000000)throw Error("准备入口清单不安全");
+  const u=C.resolvePath(f.path,BASE),r=await fetchExact(u,{cache:"no-store",credentials:"same-origin"});
+  if(!r.ok)throw Error("准备入口 HTTP "+r.status);const b=await r.arrayBuffer();
+  if(b.byteLength!==f.size||await digest(b)!==f.sha256)throw Error("准备入口SHA不符");
+  const headers={"Content-Type":f.mime,"Content-Length":String(b.byteLength),"Cache-Control":"no-store"};
+  if(f.path==="prepare.html")headers["X-Gold-Shell-SHA"]=f.sha256;
+  await cache.put(u,new Response(b,{headers}))
+ }
+ await self.skipWaiting()
+}
+async function shellRoute(req){
+ const url=new URL(req.url),canonical=canonicalHTMLURL(url.href)||new URL(url.pathname,url.origin).href,cache=await caches.open(SHELL);
+ if(canonical===new URL("prepare.html",BASE).href){
+  // Only the uniquely versioned current prepare document can bypass a slow origin.
+  // SHA metadata was recorded after exact byte verification in this worker's shell cache.
+  const v=url.searchParams.get("v");
+  if(req.method==="GET"&&v&&url.search==="?v="+v&&/^(?:[a-f0-9]{8}|[a-f0-9]{64})$/.test(v)){
+   const saved=await cache.match(canonical),sig=saved?.headers.get("X-Gold-Shell-SHA");
+   if(saved&&/^[a-f0-9]{64}$/.test(sig||"")&&(v===sig||(v.length===8&&v===sig.slice(0,8))))return saved
+  }
+  const ctl=new AbortController,tm=setTimeout(()=>ctl.abort(),2500);
+  try{let r=await fetchExact(req.url,{signal:ctl.signal,method:req.method,cache:"no-store",credentials:"same-origin"});if(r.ok)return r;throw Error("入口HTTP "+r.status)}catch(e){const saved=await cache.match(canonical);if(saved)return saved;throw e}finally{clearTimeout(tm)}
+ }
+ const hit=await cache.match(canonical);return hit||fetch(req)
+}
+self.addEventListener("install",e=>e.waitUntil(installShell()));self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('message',e=>{const port=e.ports[0],msg=e.data||{},reply=v=>port?.postMessage(v);e.waitUntil((async()=>{try{
+ if(msg.type==='PROBE'){const c=await caches.open(META),k=key('probe-write');await c.put(k,new Response('ok'));if((await(await c.match(k)).text())!=='ok')throw Error('网页存储无法确认');await c.delete(k)}
+ else if(msg.type==='CHECK'){if(task)throw Error('请先暂停');await check(msg.profile);error=''}
+ else if(msg.type==='START'){if(hidden){hidden=false}if(!await selected())throw Error('请先选择画幅');const work=start();reply({ok:true,...await status()});await work;return}
+ else if(msg.type==='PAUSE'){controller?.abort();if(task)await task}
+ else if(msg.type==='VISIBILITY'){hidden=!!msg.hidden;if(hidden&&task){controller?.abort();if(task)await task}}
+ else if(msg.type==='VERIFY'){if(task)throw Error('请等待下载结束');await verifyActive();error=''}
+ else if(msg.type!=='STATUS')throw Error('未知准备操作');
+ reply({ok:true,...await status()})
+ }catch(e){reply({ok:false,message:String(e?.message||e),error:String(e?.message||e),...await status().catch(()=>({}))})}})())});
+async function serve(request,m,f){const headers=new Headers({'Content-Type':f.mime,'Content-Length':String(f.size),'Accept-Ranges':'bytes','Cache-Control':'no-store','X-Gold-Pack':m.version,'X-Gold-Prepare':TAG});let start=0,end=f.size-1,code=200,range=request.headers.get('Range');if(range&&request.method==='GET'){const r=C.parseRange(range,f.size);if(!r){headers.set('Content-Range','bytes */'+f.size);headers.set('Content-Length','0');return new Response(null,{status:416,headers})}({start,end}=r);code=206;headers.set('Content-Range','bytes '+start+'-'+end+'/'+f.size);headers.set('Content-Length',String(end-start+1))}
+ if(request.method==='HEAD')return new Response(null,{status:code,headers});
+ const cache=await caches.open(DATA),slices=C.overlaps(f,start,end);for(const s of slices)if(!await cache.match(blockKey(f.blocks[s.index])))return result('已准备资源缺失，请返回准备页继续');
+ let i=0;const stream=new ReadableStream({async pull(ctrl){try{if(i>=slices.length){ctrl.close();return}let s=slices[i++],r=await cache.match(blockKey(f.blocks[s.index]));if(!r)throw Error('缓存块缺失');const a=new Uint8Array(await r.arrayBuffer());ctrl.enqueue(a.subarray(s.offset,s.offset+s.size))}catch(e){ctrl.error(e)}}});
+ return new Response(stream,{status:code,headers})}
+function repair(profile){const u=new URL('prepare.html',BASE);u.searchParams.set('repair',profile||'landscape');return Response.redirect(u.href,302)}
+async function route(e){const req=e.request,u=new URL(req.url),canonical=canonicalHTMLURL(u.href)||new URL(u.pathname,u.origin).href;let version=C.pin(req.url);if(!version&&e.clientId){const client=await self.clients.get(e.clientId);if(client)version=C.pin(client.url)}
+ // Unpinned normal F pages pass through to the network unchanged.
+ if(!version)return fetch(req);
+ const m=await loadVersion(version);if(!m){if(req.mode==='navigate')return repair();return result('准备版本不存在')}
+ if(req.mode==='navigate'&&(canonical!==C.resolvePath(m.entry,BASE)||!(await measure(m)).complete||!await readMeta('complete/'+m.version)))return repair(m.profile);
+ const item=m.byURL.get(canonical);if(!item)return result('该资源不在已准备版本的允许列表',404);
+ if(item.optional){let p=optionalJobs.get(item.f.sha256);if(!p){p=(async()=>{await ensureFile(await caches.open(DATA),item.f,null,false)})().finally(()=>optionalJobs.delete(item.f.sha256));optionalJobs.set(item.f.sha256,p)}await p}
+ return serve(req,m,item.f)}
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==new URL(BASE).origin||!u.href.startsWith(BASE)||!['GET','HEAD'].includes(e.request.method))return;
+ if(u.pathname===new URL('__gold-prepared__/probe',BASE).pathname){e.respondWith(new Response(TAG,{headers:{'X-Gold-Prepare':TAG,'Cache-Control':'no-store'}}));return}
+ // Explicitly skip unpinned navigations. For subresources, client ID lookup is required to recognize pinned pages.
+ const rel=u.pathname.slice(new URL(BASE).pathname.length);
+ if(!C.pin(e.request.url)&&/^(?:prepare(?:\.html)?|prepare-(?:ui-[a-f0-9]{14}\.js|core-[a-f0-9]{14}\.js|manifest-(?:landscape|portrait)\.json))$/.test(rel)){e.respondWith(shellRoute(e.request).catch(err=>result("准备入口读取失败："+String(err?.message||err))));return}
+ if(e.request.mode==='navigate'&&!C.pin(e.request.url))return;
+ e.respondWith(route(e).catch(err=>result('资源读取失败：'+String(err?.message||err))))});
