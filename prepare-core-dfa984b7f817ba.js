@@ -1,0 +1,12 @@
+(function(root,factory){var value=factory();if(typeof module==='object'&&module.exports)module.exports=value;else root.GoldPackCore=value})(typeof self==='object'?self:globalThis,function(){
+'use strict';
+const SHA=/^[a-f0-9]{64}$/;
+function parseRange(value,size){const m=/^bytes=(\d*)-(\d*)$/.exec(value||'');if(!m||size<=0||(!m[1]&&!m[2]))return null;let start,end;if(!m[1]){const count=Number(m[2]);if(!Number.isSafeInteger(count)||count<1)return null;start=Math.max(0,size-count);end=size-1}else{start=Number(m[1]);end=m[2]?Number(m[2]):size-1;if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>=size||end<start)return null;end=Math.min(size-1,end)}return{start,end}}
+function resolvePath(path,base){if(typeof path!=='string'||!path||path.split('/').some(x=>!x||x==='.'||x==='..'||x==='__gold-prepared__'||x==='.netlify')||/[\\:%?#\u0000-\u001f]/.test(path))throw Error('Unsafe path');return new URL(path.split('/').map(encodeURIComponent).join('/'),base).href}
+function pin(url){try{const v=new URL(url).searchParams.get('__goldPack');return SHA.test(v||'')?v:null}catch{return null}}
+function overlaps(file,start,end){const result=[];file.blocks.forEach((b,index)=>{const lo=Math.max(b.offset,start),hi=Math.min(b.offset+b.size-1,end);if(lo<=hi)result.push({index,offset:lo-b.offset,size:hi-lo+1})});return result}
+function validate(m,base){if(!m||!SHA.test(m.version||'')||m.blockSize!==2097152||!['landscape','portrait'].includes(m.profile)||!/^play-[a-f0-9]{14}\.html$/.test(m.entry)||!Array.isArray(m.files)||!m.files.length||!Array.isArray(m.optional))throw Error('Invalid manifest');let bytes=0;const paths=new Set;
+ for(const f of [...m.files,...m.optional]){const path=resolvePath(f.path,base);if(paths.has(path)||!SHA.test(f.sha256||'')||!Number.isSafeInteger(f.size)||f.size<=0||!Array.isArray(f.blocks)||!/^[-\w.+]+\/[-\w.+]+(?:; charset=utf-8)?$/.test(f.mime||''))throw Error('Invalid file');paths.add(path);let offset=0;for(const b of f.blocks){if(b.offset!==offset||!Number.isSafeInteger(b.size)||b.size<=0||b.size>m.blockSize||!SHA.test(b.sha256||'')||b.chunk&&(!/^prepare-chunks\/[a-f0-9]{64}\.bin$/.test(b.chunk)||b.chunk!==('prepare-chunks/'+b.sha256+'.bin')))throw Error('Invalid block');offset+=b.size}if(offset!==f.size)throw Error('Invalid file length')}
+ for(const f of m.files)bytes+=f.size;if(!m.files.some(f=>f.path===m.entry)||bytes!==m.totalBytes)throw Error('Incomplete manifest');return m}
+return {parseRange,resolvePath,pin,overlaps,validate};
+});
