@@ -1,34 +1,34 @@
 {
   "profile": "portrait",
   "blockSize": 2097152,
-  "entry": "play-657e6de9711cf0.html",
-  "totalBytes": 51915599,
+  "entry": "play-3c6bd40bd6c888.html",
+  "totalBytes": 51915929,
   "files": [
     {
-      "path": "play-657e6de9711cf0.html",
-      "size": 35808,
-      "sha256": "657e6de9711cf0bc306722fb44f1db4bfb5d94636b1a022cf362644d4729dfc1",
+      "path": "play-3c6bd40bd6c888.html",
+      "size": 35807,
+      "sha256": "3c6bd40bd6c8884e728ec3da3b3c196dd2bb1745fbfe6b79c400c9b1ff582efc",
       "mime": "text/html; charset=utf-8",
       "group": "core",
       "blocks": [
         {
           "offset": 0,
-          "size": 35808,
-          "sha256": "657e6de9711cf0bc306722fb44f1db4bfb5d94636b1a022cf362644d4729dfc1"
+          "size": 35807,
+          "sha256": "3c6bd40bd6c8884e728ec3da3b3c196dd2bb1745fbfe6b79c400c9b1ff582efc"
         }
       ]
     },
     {
-      "path": "assets-fast/entry-bridge-yiyu-r3-firstdrag-47c01c362cf21e.js",
-      "size": 33618,
-      "sha256": "47c01c362cf21ed037baf3092423202cbe22090de13b67f18c8cdfe3874f15a0",
+      "path": "assets-fast/entry-bridge-yiyu-r3-shadowio-8170cbc96fcd7e.js",
+      "size": 33616,
+      "sha256": "8170cbc96fcd7e1eb0a1d86824c4a4b6a92fbddc67b4862adeda57427f98616a",
       "mime": "application/javascript",
       "group": "core",
       "blocks": [
         {
           "offset": 0,
-          "size": 33618,
-          "sha256": "47c01c362cf21ed037baf3092423202cbe22090de13b67f18c8cdfe3874f15a0"
+          "size": 33616,
+          "sha256": "8170cbc96fcd7e1eb0a1d86824c4a4b6a92fbddc67b4862adeda57427f98616a"
         }
       ]
     },
@@ -1019,23 +1019,23 @@
       ]
     },
     {
-      "path": "金秋画卷_素材/backend/world-yiyu-firstdrag-92bcec2f010ad4.js",
-      "size": 2409686,
-      "sha256": "92bcec2f010ad4470d53c045f443e0d59331b717b9c284f9ed1bcd666165f04c",
+      "path": "金秋画卷_素材/backend/world-yiyu-shadowio-32611721c6dc73.js",
+      "size": 2410019,
+      "sha256": "32611721c6dc730df358a84d2235905f9a87cd4f9f082f298d7b85c57672e159",
       "mime": "application/javascript",
       "group": "world",
       "blocks": [
         {
           "offset": 0,
           "size": 2097152,
-          "sha256": "fd739b5cef8073056f5734a9787b4bbc2a1564efec642ebe36381b25216f99b3",
-          "chunk": "prepare-chunks/fd739b5cef8073056f5734a9787b4bbc2a1564efec642ebe36381b25216f99b3.bin"
+          "sha256": "3c37bf8eae7adb536de3bf2ac70b19562f1cdef0353f7688eddf88c8a343767e",
+          "chunk": "prepare-chunks/3c37bf8eae7adb536de3bf2ac70b19562f1cdef0353f7688eddf88c8a343767e.bin"
         },
         {
           "offset": 2097152,
-          "size": 312534,
-          "sha256": "f6a5c28a0d32f98b2b1973cd116872236ba8f26b89033b6aabe1a537d7233ade",
-          "chunk": "prepare-chunks/f6a5c28a0d32f98b2b1973cd116872236ba8f26b89033b6aabe1a537d7233ade.bin"
+          "size": 312867,
+          "sha256": "529454ed448ae1c6bb373cee34cb83a813f2358c182d7fee4d94c9d009adb5fb",
+          "chunk": "prepare-chunks/529454ed448ae1c6bb373cee34cb83a813f2358c182d7fee4d94c9d009adb5fb.bin"
         }
       ]
     }
@@ -1244,5 +1244,5 @@
       ]
     }
   ],
-  "version": "885de67d7f1687b2465953f55a74cd75dec7227453de8a927fcc6c131bc9a3a7"
+  "version": "3812ecfafc1f8a374ddfaf028d97c3644cbfa01eb943862d8abd5365a7767199"
 }
