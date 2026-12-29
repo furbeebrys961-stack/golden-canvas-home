@@ -1,0 +1,32 @@
+{
+  "id": "/golden-canvas-home/prepare",
+  "name": "绘本 · 沿着石板回家",
+  "short_name": "石板回家",
+  "lang": "zh-CN",
+  "start_url": "/golden-canvas-home/prepare",
+  "scope": "/golden-canvas-home/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#251810",
+  "background_color": "#251810",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
