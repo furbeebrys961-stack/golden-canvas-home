@@ -254,7 +254,7 @@ dialog p{margin:9px 0;color:var(--quiet)}#direct-new{color:var(--seal);display:i
 
 (function(){
 'use strict';
-const PROFILES={"landscape":{"version":"1f4ecf7578b33ea369d0df85980b27611297143b83960912887bce24a3ff6349","entry":"play-bc968e8fd30c66.html","totalBytes":65512615,"count":69},"portrait":{"version":"cb9ff83a3ce4a0a777607ea6e8b6a7d40343f9e55bcf9812f8aff0cedcf4cee9","entry":"play-5c3049177af4ed.html","totalBytes":51913553,"count":69}},SHELL='prepare-sw-5615db465b3b26.js',tag='gold-prepare-G-v1',$=id=>document.getElementById(id),start=$('prepare-start'),pause=$('prepare-pause'),play=$('prepare-play'),select=$('prepare-profile'),bar=$('prepare-bar'),status=$('prepare-status'),copy=$('prepare-copy'),group=$('prepare-groups'),direct=$('prepare-direct');
+const PROFILES={"landscape":{"version":"937595bb1480d30ca93a95611fa1453c0cfc05dcaba69b78fa212c5cc291b61b","entry":"play-0edcf0548196d1.html","totalBytes":65514661,"count":69},"portrait":{"version":"885de67d7f1687b2465953f55a74cd75dec7227453de8a927fcc6c131bc9a3a7","entry":"play-657e6de9711cf0.html","totalBytes":51915599,"count":69}},SHELL='prepare-sw-a89795d8397672.js',tag='gold-prepare-G-v1',$=id=>document.getElementById(id),start=$('prepare-start'),pause=$('prepare-pause'),play=$('prepare-play'),select=$('prepare-profile'),bar=$('prepare-bar'),status=$('prepare-status'),copy=$('prepare-copy'),group=$('prepare-groups'),direct=$('prepare-direct');
 let state=null,reg=null,pollPending=false,userActionBusy=null,initialized=false,ready=false,profile='landscape',checkedProfile=null,generation=0,passiveVersion=0,diagnosis={};
 const mb=n=>(n/1000000).toFixed(2)+' MB';
 const notice=s=>status.textContent=s;
