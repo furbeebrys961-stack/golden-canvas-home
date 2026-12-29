@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./home.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#f3eee0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="石板回家"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>沿着石板回家 · 原画准备</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./home.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#f3eee0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="一隅"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta property="og:title" content="一隅"><meta name="description" content="一隅"><meta property="og:description" content="留一点时间，慢慢看。"><title>一隅</title><style>
 :root{--paper:#f3eee0;--page:#f8f3e8;--ink:#34271f;--quiet:#685445;--line:#cbbda4;--gold:#927342;--seal:#73372d;--seal-hover:#58261f;--type:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;--body:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body)}
@@ -108,11 +108,49 @@ button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,
  .layout-prefs{gap:5px}
  select{width:158px}
 }
+
+.cover h1{font-size:clamp(60px,7.3vw,104px);letter-spacing:.20em;line-height:1.15}
+.cover .subtitle{letter-spacing:.10em;margin:20px 0 6px}.cover-art{margin:12px 0 0}
+.entry{background:transparent;padding:clamp(20px,4vw,58px);border-color:#cbbda4}
+.entry h2{font-size:clamp(25px,2.6vw,33px)}
+.actions{margin:0 0 18px}.actions .primary{min-width:170px}
+#prepare-play:not([hidden])~#prepare-start{display:none}
+.progress-line{justify-content:flex-end}.progress-line span:empty{display:none}
+#prepare-status{min-height:1.25em}
+.save{margin-top:20px;border-top:1px solid #cbbda4;padding-top:16px}
+.save-main{display:flex;align-items:flex-start;gap:12px;color:var(--quiet)}
+.save-main svg{flex:none;color:var(--seal);margin-top:2px}
+.save-main strong{font-family:var(--type);font-size:17px;color:var(--ink);font-weight:600}
+.save-note{font-size:13px;line-height:1.55;margin:4px 0 0}
+#ios-steps{font-size:14px;font-weight:600;color:var(--seal);margin:10px 0 0 35px}
+#install-quick{margin:7px 0 2px}body.ios #install-quick{display:none}
+#install-toggle,.text-button{border:0;color:var(--seal);text-decoration:underline;text-underline-offset:4px;padding:6px 10px;min-height:44px}
+#install-toggle{margin-left:24px}
+body.app .save-main,body.app #ios-steps{display:none}
+#settings-toggle{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));height:44px;width:44px;display:grid;place-items:center;padding:0;border-color:transparent;color:var(--quiet);background:var(--paper)}
+#settings-toggle:hover{border-color:var(--line)}
+dialog{font-size:15px;line-height:1.55;color:var(--ink);background:var(--page);padding:22px 25px;border:1px solid var(--line);width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 28px);overflow:auto}
+button{-webkit-tap-highlight-color:transparent}dialog::backdrop{background:#33271d66}
+dialog h2{font-family:var(--type);margin:0 0 14px;font-size:22px;font-weight:500}
+dialog p{margin:9px 0;color:var(--quiet)}#direct-new{color:var(--seal);display:inline-flex;min-height:44px;align-items:center;text-underline-offset:4px}dialog ol{margin:8px 0 14px;padding-left:22px}dialog li{margin:7px 0}
+@media(max-width:700px) and (orientation:portrait){body{padding-bottom:max(60px,env(safe-area-inset-bottom))}
+ .cover{padding-bottom:13px}.cover h1{font-size:58px}.cover .subtitle{font-size:14px;margin:8px 0 2px}
+ .cover-art{width:68%;max-width:245px;margin:2px 0}
+ .entry{padding:18px 10px 0;border-top:1px solid var(--line)}
+ .entry h2{font-size:24px}.entry-lede{margin-bottom:13px}
+ .actions{margin-bottom:13px}.save{margin-top:13px;padding-top:12px}}
+@media(max-height:600px) and (orientation:landscape){
+ body{padding-bottom:48px}.cover h1{font-size:clamp(43px,7vw,66px)}
+ .cover .subtitle{font-size:14px;margin:8px 0 2px}.cover-art{max-height:155px;margin:3px 0}
+ .entry{padding:8px 18px}.entry h2{font-size:22px}.entry-lede{margin-bottom:9px}
+ .actions{margin-bottom:8px}.save{margin-top:7px;padding-top:9px}
+ .save-main strong{font-size:15px}.save-note{font-size:12px}
+ #ios-steps{margin-top:5px}#install-toggle{min-height:44px;line-height:1.15}}
 </style></head><body>
 <main class="card">
  <section class="cover" aria-labelledby="cover-title">
-  <h1 id="cover-title"><span class="title-line">沿着石板</span><span class="title-line">回家</span></h1>
-  <p class="subtitle">金秋画卷 · 五幕绘本</p>
+  <h1 id="cover-title">一隅</h1>
+  <p class="subtitle">留一点时间，慢慢看。</p>
   <svg class="cover-art" aria-hidden="true" focusable="false" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
    <g stroke="#a08c6e" stroke-width=".75" fill="none" stroke-linecap="round">
     <path d="M23 81 Q84 48 133 66 T234 65 M199 65 Q251 39 297 60 T394 61" opacity=".55"/>
@@ -142,51 +180,50 @@ button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,
     <path d="M28 191 Q80 179 109 185 M237 191 Q303 199 377 183"/>
    </g>
   </svg>
-  <p class="cover-note">一步一步，走向那扇门。</p>
+  <p class="cover-note"></p>
  </section>
  <section class="entry" aria-labelledby="journey-title">
-  <h2 id="journey-title">开启这段旅程</h2>
-  <p class="entry-lede">先准备画面与声音，再打开礼盒。准备完成后可离线重温。</p>
+  <h2 id="journey-title">先准备好</h2>
+  <p class="entry-lede">横屏原画 · 首次准备后可离线重温。</p>
   <div class="actions">
-   <button class="primary" id="prepare-play" hidden>进入礼盒</button>
+   <button class="primary" id="prepare-play" hidden>开始体验</button>
    <button id="prepare-pause" hidden>暂停</button>
    <button id="prepare-connect" hidden disabled>重新检查连接</button>
    <button class="primary" id="prepare-start" disabled>开始准备</button>
   </div>
   <section class="progress" aria-label="准备进度">
-   <div class="progress-line"><span>准备进度</span><p id="prepare-count">正在检查网页准备能力…</p></div>
+   <div class="progress-line"><span></span><p id="prepare-count">正在检查网页准备能力…</p></div>
    <progress id="prepare-bar" max="100" value="0" aria-label="资源准备进度"></progress>
    <p id="prepare-status" role="status" aria-live="polite">若长期没有反应，建议从右上角菜单在系统浏览器打开。</p>
   </section>
-  <div><a id="prepare-direct" href="./index.html?check=1">直接尝试原版 · 联网</a></div>
-  <div class="entry-aux">
-   <div class="layout-prefs"><label for="prepare-profile">体验画幅</label><select id="prepare-profile"><option value="landscape">横屏 · 原画</option><option value="portrait">竖屏 · 原画</option></select></div>
-   <p id="installed">横屏体验更佳。轻扫回到主屏幕即可离开。</p>
-   <div class="install-area">
-    <button id="install-now" type="button" hidden>安装到手机桌面</button>
-    <p id="install-quick" role="status" hidden></p>
-    <details id="install"><summary>添加到手机主屏幕</summary>
-     <p>微信内请先从右上角选择用系统浏览器打开。</p>
-     <p>iPhone 在 Safari 点分享 → 添加到主屏幕 → 如有“作为网页 App 打开”请开启 → 添加。</p>
-     <p>安卓在 Chrome 菜单选择安装应用、安装和创建快捷方式或添加到主屏幕。</p>
-     <p>请先从桌面图标打开，再联网准备。横屏时请关闭系统方向锁定并转动手机。</p>
-    </details>
-   </div>
-   <details class="technical"><summary>准备明细与诊断</summary>
-    <p id="prepare-groups"></p>
-    <p>下载中断可继续。只有校验成功的部分计入进度。电视和水晶球可进入后联网按需准备。</p>
-    <button id="prepare-copy">复制诊断</button><textarea aria-label="本机诊断报告" id="prepare-report" hidden readonly></textarea>
-   </details>
+  <div class="save" aria-label="保存到主屏幕">
+   <div class="save-main"><svg viewBox="0 0 24 26" aria-hidden="true" width="23" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V2m-5 5 5-5 5 5M6 11H3v13h18V11h-3"/></svg><div><strong id="install-label">保存到主屏幕</strong><p class="save-note">温馨提示：保存后，下次打开更方便，体验也更完整。</p></div></div>
+   <p id="ios-steps" hidden>Safari「分享」→「添加到主屏幕」</p>
+   <div class="install-area"><button id="install-now" type="button" hidden>安装到手机桌面</button><p id="install-quick" role="status" hidden></p><button id="install-toggle" class="text-button" type="button">查看保存方法</button>
+    <dialog id="install" aria-labelledby="install-title"><h2 id="install-title">保存「一隅」</h2><p>微信内请先从右上角选择用系统浏览器打开。</p><div id="ios-guide"><p><strong>iPhone / iPad</strong></p><ol><li>在 Safari 点「分享」（向上箭头图标，若未见先打开页面菜单）。</li><li>选择「添加到主屏幕」。如有“作为网页 App 打开”请开启，再点「添加」。</li></ol></div><div id="android-guide"><p><strong>安卓 / Chrome</strong></p><p>点菜单中的安装应用或添加到主屏幕。</p></div><p>从桌面图标打开后，可联网准备资源。不安装也可以体验。</p><button class="text-button" id="install-close" type="button">知道了</button></dialog>
+   </div><p id="installed">已从主屏幕打开。横屏体验更完整。</p>
   </div>
  </section>
+ <button id="settings-toggle" type="button" aria-label="设置" title="设置"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m9 3-.7 2.5-2.5.7-1.8 3L5.8 12 4 14.8l1.8 3 2.5.7L9 21h6l.7-2.5 2.5-.7 1.8-3-1.8-2.8L20 9.2l-1.8-3-2.5-.7L15 3Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+ <dialog id="settings-help" aria-labelledby="settings-title"><h2 id="settings-title">设置</h2><div class="layout-prefs"><label for="prepare-profile">体验画幅</label><select id="prepare-profile"><option value="landscape">横屏 · 原画</option><option value="portrait">竖屏 · 原画</option></select></div><p id="prepare-groups"></p><p>下载中断可继续。电视和水晶球可进入后联网按需准备，不影响主要体验。</p><button id="prepare-copy">复制诊断信息</button><p>遇到问题时，可复制给我排查。</p><textarea aria-label="本机诊断报告" id="prepare-report" hidden readonly></textarea><p><a id="direct-new" href="./play-a489db40ebc1ce.html?frame=landscape">联网直接体验（网络慢时转场需等待）</a><br><small>首次可能在影片或场景前等待，弱网建议先完成准备。</small></p><p><a id="prepare-direct" href="./index.html?check=1">旧版备用 · 联网（不含最新修订）</a></p><button class="text-button" id="settings-close" type="button">完成</button></dialog>
 </main>
 <script>
+(function(){
+ for(const [open,dialog,close] of [['settings-toggle','settings-help','settings-close'],['install-toggle','install','install-close']]){
+  const b=document.getElementById(open),d=document.getElementById(dialog);
+  b.addEventListener('click',()=>{if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')});
+  document.getElementById(close).addEventListener('click',()=>{if(typeof d.close==='function')d.close();else d.removeAttribute('open');b.focus()});
+  d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+ }
+})();
 (function installChoice(){
  const ua=navigator.userAgent||'',standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
  const android=/Android/i.test(ua),apple=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1),wechat=/MicroMessenger/i.test(ua);
  const help=document.getElementById('install'),quick=document.getElementById('install-quick'),button=document.getElementById('install-now');
  if(standalone){document.body.classList.add('app');return}
- if(wechat){help.open=true;return}
+ if(apple){document.body.classList.add('ios');document.getElementById('install-label').textContent='iPhone · 添加到主屏幕';document.getElementById('ios-steps').hidden=false;document.getElementById('android-guide').hidden=true}
+ if(android)document.getElementById('ios-guide').hidden=true;
+ if(wechat){hint('请先在右上角选择用系统浏览器打开。');document.getElementById('ios-steps').hidden=true;document.body.classList.remove('ios');return}
  function hint(s){quick.textContent=s;quick.hidden=false}
  if(apple){hint('Safari \u5206\u4eab \u2192 \u6dfb\u52a0\u5230\u4e3b\u5c4f\u5e55 \u2192 \u5982\u6709\u201c\u4f5c\u4e3a\u7f51\u9875 App \u6253\u5f00\u201d\u8bf7\u5f00\u542f \u2192 \u6dfb\u52a0\u3002');return}
  if(!android)return;
@@ -205,27 +242,27 @@ button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,
   try{
    await request.prompt();
    const choice=await request.userChoice;
-   if(choice?.outcome==='accepted'&&!installed)hint('\u8bf7\u6309\u7cfb\u7edf\u63d0\u793a\u5b8c\u6210\u5b89\u88c5\uff0c\u4e4b\u540e\u4ece\u624b\u673a\u684c\u9762\u6253\u5f00\u201c\u77f3\u677f\u56de\u5bb6\u201d\u3002');
+   if(choice?.outcome==='accepted'&&!installed)hint('\u8bf7\u6309\u7cfb\u7edf\u63d0\u793a\u5b8c\u6210\u5b89\u88c5\uff0c\u4e4b\u540e\u4ece\u624b\u673a\u684c\u9762\u6253\u5f00\u201c\u4e00\u9685\u201d\u3002');
   }catch{if(!installed)hint(manual)}
   finally{busy=false}
  });
  addEventListener('appinstalled',event=>{
   if(!event.isTrusted)return;
-  installed=true;hideButton();hint('\u5df2\u5b89\u88c5\uff0c\u8bf7\u4ece\u624b\u673a\u684c\u9762\u6253\u5f00\u201c\u77f3\u677f\u56de\u5bb6\u201d\u3002');
+  installed=true;hideButton();hint('\u5df2\u5b89\u88c5\uff0c\u8bf7\u4ece\u624b\u673a\u684c\u9762\u6253\u5f00\u201c\u4e00\u9685\u201d\u3002');
  });
 })();
 
 (function(){
 'use strict';
-const PROFILES={"landscape":{"version":"dfd9acc55fe9704721feff9fcb5c5c761e692c1c2b80bcc0ff0115d48c9dc446","entry":"play-c579a9218917f7.html","totalBytes":65520225,"count":69},"portrait":{"version":"53223d80e4d1c6d04d4eaa7db606c0d65e20f0fd26734717f7b20f32a807802e","entry":"play-39c30aee8ad3f7.html","totalBytes":51921163,"count":69}},SHELL='prepare-sw-3231eaef616ee4.js',tag='gold-prepare-G-v1',$=id=>document.getElementById(id),start=$('prepare-start'),pause=$('prepare-pause'),play=$('prepare-play'),select=$('prepare-profile'),bar=$('prepare-bar'),status=$('prepare-status'),copy=$('prepare-copy'),group=$('prepare-groups'),direct=$('prepare-direct');
+const PROFILES={"landscape":{"version":"3b850f237f43f96848660abd0e3469ba0e05799ff19790f72f5615579b59057f","entry":"play-a489db40ebc1ce.html","totalBytes":65512078,"count":69},"portrait":{"version":"faf5b7aa3cd5a563cd3acabbcdb8db083fe303f71b43fad37d1e269e4933d5ec","entry":"play-d63891790a6427.html","totalBytes":51913016,"count":69}},SHELL='prepare-sw-6fb144e7215699.js',tag='gold-prepare-G-v1',$=id=>document.getElementById(id),start=$('prepare-start'),pause=$('prepare-pause'),play=$('prepare-play'),select=$('prepare-profile'),bar=$('prepare-bar'),status=$('prepare-status'),copy=$('prepare-copy'),group=$('prepare-groups'),direct=$('prepare-direct');
 let state=null,reg=null,pollPending=false,userActionBusy=null,initialized=false,ready=false,profile='landscape',checkedProfile=null,generation=0,passiveVersion=0,diagnosis={};
 const mb=n=>(n/1000000).toFixed(2)+' MB';
 const notice=s=>status.textContent=s;
 const timeout=(p,ms,msg)=>new Promise((yes,no)=>{const tm=setTimeout(()=>no(Error(msg)),ms);Promise.resolve(p).then(v=>{clearTimeout(tm);yes(v)},e=>{clearTimeout(tm);no(e)})});
 function rpc(type,payload={},ms=25000){const sw=navigator.serviceWorker?.controller;if(!sw||sw.scriptURL!==new URL(SHELL,location.href).href)return Promise.reject(Error('网页准备引擎未控制此页'));return new Promise((yes,no)=>{let c=new MessageChannel,tm=setTimeout(()=>{c.port1.close();no(Error('准备引擎等待超时'))},ms);c.port1.onmessage=e=>{clearTimeout(tm);c.port1.close();if(e.data?.ok)yes(e.data);else no(Error(e.data?.message||e.data?.error||'准备操作失败'))};sw.postMessage({type,...payload},[c.port2])})}
-function paint(s){state=s;if(!selectedMatches(s))checkedProfile=null;ready=isReady(s);const total=s.totalBytes||PROFILES[profile].totalBytes,verified=s.verifiedBytes||0,ratio=total?Math.min(100,verified/total*100):0;bar.value=ratio;$('prepare-count').textContent=mb(verified)+' / '+mb(total)+' · '+ratio.toFixed(1)+'%';group.textContent=Object.entries(s.groups||{}).map(([k,v])=>({core:'礼盒与信纸',movie:'画卷影片',world:'庭院与声音'}[k]||k)+' '+mb(v.verified)+' / '+mb(v.total)).join('　');
- const current=s.current?(' · 当前分段已接收 '+mb(s.receivedBytes||0)):'';
- notice(s.error?'未准备完成：'+s.error:ready?'原始必要资源已经校验，可进入礼盒。':s.running?(s.detail||'正在准备')+current:(s.detail||'轻点开始，已校验部分会自动保留'));
+function paint(s){state=s;document.querySelector(".entry-lede").textContent=profile==="landscape"?"横屏原画 · 首次准备后可离线重温。":"竖屏原版 · 横屏更清晰，可在设置切换。";document.getElementById("direct-new").href="./"+PROFILES[profile].entry+"?frame="+profile;if(!selectedMatches(s))checkedProfile=null;ready=isReady(s);const total=s.totalBytes||PROFILES[profile].totalBytes,verified=s.verifiedBytes||0,ratio=total?Math.min(100,verified/total*100):0;bar.value=ratio;$('prepare-count').textContent=mb(verified)+' / '+mb(total)+' · '+ratio.toFixed(1)+'%';group.textContent=Object.entries(s.groups||{}).map(([k,v])=>({core:'礼盒与信纸',movie:'画卷影片',world:'庭院与声音'}[k]||k)+' '+mb(v.verified)+' / '+mb(v.total)).join('　');
+ const current=s.current?(' · 当前两路已接收 '+mb(s.receivedBytes||0)):'';
+ notice(s.error?'未准备完成：'+s.error:ready?'准备好了，可以开始体验。':s.running?(s.detail||'正在准备')+current:(s.detail||'轻点开始，已校验部分会自动保留'));
  start.textContent=verified?'继续准备':'开始准备';controls()}
 
 function selectedMatches(s,p=profile){const v=PROFILES[p];return !!v&&!!s&&s.activeProfile===p&&s.version===v.version&&s.entry===v.entry}
@@ -241,7 +278,7 @@ async function change(){const next=select.value;if(!initialized||userActionBusy|
  try{await checkSelection()}catch(e){notice(e.message+'；请重新准备。')}finally{endAction(id)}
 }
 async function poll(){if(pollPending||userActionBusy||!reg||!initialized)return;pollPending=true;const t=passiveTicket();try{let s=await rpc('STATUS');if(passiveCurrent(t))paint(s)}catch(e){if(passiveCurrent(t))notice(e.message+'；可重新进入准备页查看已保存部分')}finally{pollPending=false}}
-async function verifyAndPlay(){if(userActionBusy||!initialized||!ready)return;if((profile==='landscape')!==(innerWidth>=innerHeight)){generation++;notice(profile==='landscape'?'请先横过手机，再进入礼盒。':'请先竖起手机，再进入礼盒。');return}
+async function verifyAndPlay(){if(userActionBusy||!initialized||!ready)return;if((profile==='landscape')!==(innerWidth>=innerHeight)){generation++;notice(profile==='landscape'?'请先横过手机，或在右下设置切换竖屏。':'请先竖起手机，或在右下设置切换横屏。');return}
  const id=beginAction('verify','正在确认所有必要资源，请稍候');if(id===null)return;const sw=navigator.serviceWorker?.controller;let leaving=false;try{const p=profile,s=await rpc('VERIFY',{expectedProfile:p,expectedVersion:PROFILES[p].version,operationGeneration:id},180000);if(submittedMismatch(id,p,s,sw))throw Error('仍有未校验资源或画幅版本不匹配');let u=new URL(s.entry,location.href);u.searchParams.set('__goldPack',s.version);u.searchParams.set('frame',p);location.href=u.href;leaving=true}
  catch(e){if(userActionBusy?.id!==id||generation!==id)return;if(sw!==navigator.serviceWorker?.controller||!correctController()){if(!correctController()){onControllerChange();return}ready=false;if(state)state={...state,ready:false};notice('准备引擎连接已变化，请重新检查准备页。');return}ready=false;if(state)state={...state,ready:false};notice(e.message+'；请重新准备。')}finally{if(!leaving)endAction(id)}
 }
