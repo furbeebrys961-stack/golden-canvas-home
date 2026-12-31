@@ -1,34 +1,34 @@
 {
   "profile": "portrait",
   "blockSize": 2097152,
-  "entry": "play-3c6bd40bd6c888.html",
-  "totalBytes": 51915929,
+  "entry": "play-30b64977b21699.html",
+  "totalBytes": 53352094,
   "files": [
     {
-      "path": "play-3c6bd40bd6c888.html",
-      "size": 35807,
-      "sha256": "3c6bd40bd6c8884e728ec3da3b3c196dd2bb1745fbfe6b79c400c9b1ff582efc",
+      "path": "play-30b64977b21699.html",
+      "size": 35798,
+      "sha256": "30b64977b2169996feb121f1f8e8f2f68cee59eb28bc7edd22c56643635543af",
       "mime": "text/html; charset=utf-8",
       "group": "core",
       "blocks": [
         {
           "offset": 0,
-          "size": 35807,
-          "sha256": "3c6bd40bd6c8884e728ec3da3b3c196dd2bb1745fbfe6b79c400c9b1ff582efc"
+          "size": 35798,
+          "sha256": "30b64977b2169996feb121f1f8e8f2f68cee59eb28bc7edd22c56643635543af"
         }
       ]
     },
     {
-      "path": "assets-fast/entry-bridge-yiyu-r3-shadowio-8170cbc96fcd7e.js",
-      "size": 33616,
-      "sha256": "8170cbc96fcd7e1eb0a1d86824c4a4b6a92fbddc67b4862adeda57427f98616a",
+      "path": "assets-fast/entry-bridge-yiyu-r2-743c3297d02021.js",
+      "size": 35462,
+      "sha256": "743c3297d02021c6a070f0b2e6731e94e0b7529b83d08a75ea87d7624ed2ef33",
       "mime": "application/javascript",
       "group": "core",
       "blocks": [
         {
           "offset": 0,
-          "size": 33616,
-          "sha256": "8170cbc96fcd7e1eb0a1d86824c4a4b6a92fbddc67b4862adeda57427f98616a"
+          "size": 35462,
+          "sha256": "743c3297d02021c6a070f0b2e6731e94e0b7529b83d08a75ea87d7624ed2ef33"
         }
       ]
     },
@@ -1019,23 +1019,37 @@
       ]
     },
     {
-      "path": "金秋画卷_素材/backend/world-yiyu-shadowio-32611721c6dc73.js",
-      "size": 2410019,
-      "sha256": "32611721c6dc730df358a84d2235905f9a87cd4f9f082f298d7b85c57672e159",
+      "path": "金秋画卷_素材/backend/world-yiyu-r2-cb0decd5377617.js",
+      "size": 2415145,
+      "sha256": "cb0decd53776176f6df6e51e9c58f33661f0352769c28ae0f5816e4e0a42fc0c",
       "mime": "application/javascript",
       "group": "world",
       "blocks": [
         {
           "offset": 0,
           "size": 2097152,
-          "sha256": "3c37bf8eae7adb536de3bf2ac70b19562f1cdef0353f7688eddf88c8a343767e",
-          "chunk": "prepare-chunks/3c37bf8eae7adb536de3bf2ac70b19562f1cdef0353f7688eddf88c8a343767e.bin"
+          "sha256": "b578684441aec4e5907b745755d82445ccba9b243941a7d99cac218c5533d29c",
+          "chunk": "prepare-chunks/b578684441aec4e5907b745755d82445ccba9b243941a7d99cac218c5533d29c.bin"
         },
         {
           "offset": 2097152,
-          "size": 312867,
-          "sha256": "529454ed448ae1c6bb373cee34cb83a813f2358c182d7fee4d94c9d009adb5fb",
-          "chunk": "prepare-chunks/529454ed448ae1c6bb373cee34cb83a813f2358c182d7fee4d94c9d009adb5fb.bin"
+          "size": 317993,
+          "sha256": "47940b29e665e54f03061def1b465fa9c77cd4cff847e66a00501396f5c435fe",
+          "chunk": "prepare-chunks/47940b29e665e54f03061def1b465fa9c77cd4cff847e66a00501396f5c435fe.bin"
+        }
+      ]
+    },
+    {
+      "mime": "audio/mp4",
+      "group": "core",
+      "path": "records/gift-bgm-e7ec9e8818a996.mp4",
+      "size": 1429202,
+      "sha256": "e7ec9e8818a9965ac7998675dc2ee96ee515e0fc8b73fe0099d62ac4921e29f5",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 1429202,
+          "sha256": "e7ec9e8818a9965ac7998675dc2ee96ee515e0fc8b73fe0099d62ac4921e29f5"
         }
       ]
     }
@@ -1244,5 +1258,5 @@
       ]
     }
   ],
-  "version": "3812ecfafc1f8a374ddfaf028d97c3644cbfa01eb943862d8abd5365a7767199"
+  "version": "da88c53ff367de52607797da7d2d928496bb5ce4356cf6038cb8d68b1e064d53"
 }
