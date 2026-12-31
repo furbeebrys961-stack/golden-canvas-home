@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./home.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#f3eee0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="一隅"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta property="og:title" content="一隅"><meta name="description" content="一隅"><meta property="og:description" content="留一点时间，慢慢看。"><title>一隅</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./home.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#f3eee0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小家"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta property="og:title" content="小家"><meta name="description" content="小家"><meta property="og:description" content="留一点时间，慢慢看。"><title>小家</title><style>
 :root{--paper:#f3eee0;--page:#f8f3e8;--ink:#34271f;--quiet:#685445;--line:#cbbda4;--gold:#927342;--seal:#73372d;--seal-hover:#58261f;--type:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;--body:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body)}
@@ -146,10 +146,16 @@ dialog p{margin:9px 0;color:var(--quiet)}#direct-new{color:var(--seal);display:i
  .actions{margin-bottom:8px}.save{margin-top:7px;padding-top:9px}
  .save-main strong{font-size:15px}.save-note{font-size:12px}
  #ios-steps{margin-top:5px}#install-toggle{min-height:44px;line-height:1.15}}
+/* Preserve a semantic title without revealing it on the preparation cover. */
+#cover-title{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cover{align-items:center;text-align:center}
+.cover .subtitle{margin:0 0 8px}.cover-art{margin:0}.cover-note:empty{display:none}
+@media(max-width:700px) and (orientation:portrait){.cover .subtitle{margin:2px 0 6px}.cover-art{margin:0}}
+@media(max-height:600px) and (orientation:landscape){.cover .subtitle{margin:3px 0 4px}.cover-art{margin:0}}
 </style></head><body>
 <main class="card">
  <section class="cover" aria-labelledby="cover-title">
-  <h1 id="cover-title">一隅</h1>
+  <h1 id="cover-title">小家</h1>
   <p class="subtitle">留一点时间，慢慢看。</p>
   <svg class="cover-art" aria-hidden="true" focusable="false" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
    <g stroke="#a08c6e" stroke-width=".75" fill="none" stroke-linecap="round">
@@ -199,8 +205,8 @@ dialog p{margin:9px 0;color:var(--quiet)}#direct-new{color:var(--seal);display:i
   <div class="save" aria-label="保存到主屏幕">
    <div class="save-main"><svg viewBox="0 0 24 26" aria-hidden="true" width="23" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V2m-5 5 5-5 5 5M6 11H3v13h18V11h-3"/></svg><div><strong id="install-label">保存到主屏幕</strong><p class="save-note">温馨提示：保存后，下次打开更方便，体验也更完整。</p></div></div>
    <p id="ios-steps" hidden>Safari「分享」→「添加到主屏幕」</p>
-   <div class="install-area"><button id="install-now" type="button" hidden>安装到手机桌面</button><p id="install-quick" role="status" hidden></p><button id="install-toggle" class="text-button" type="button">查看保存方法</button>
-    <dialog id="install" aria-labelledby="install-title"><h2 id="install-title">保存「一隅」</h2><p>微信内请先从右上角选择用系统浏览器打开。</p><div id="ios-guide"><p><strong>iPhone / iPad</strong></p><ol><li>在 Safari 点「分享」（向上箭头图标，若未见先打开页面菜单）。</li><li>选择「添加到主屏幕」。如有“作为网页 App 打开”请开启，再点「添加」。</li></ol></div><div id="android-guide"><p><strong>安卓 / Chrome</strong></p><p>点菜单中的安装应用或添加到主屏幕。</p></div><p>从桌面图标打开后，可联网准备资源。不安装也可以体验。</p><button class="text-button" id="install-close" type="button">知道了</button></dialog>
+   <div class="install-area"><button id="install-now" type="button" hidden>安装到主屏幕</button><p id="install-quick" role="status" hidden></p><button id="install-toggle" class="text-button" type="button">查看保存方法</button>
+    <dialog id="install" aria-labelledby="install-title"><h2 id="install-title">保存「小家」</h2><p>微信内请先从右上角选择用系统浏览器打开。</p><div id="ios-guide"><p><strong>iPhone / iPad</strong></p><ol><li>在 Safari 点「分享」（向上箭头图标，若未见先打开页面菜单）。</li><li>选择「添加到主屏幕」。如有“作为网页 App 打开”请开启，再点「添加」。</li></ol></div><div id="android-guide"><p><strong>安卓 / Chrome</strong></p><p>点菜单中的安装应用或添加到主屏幕。</p></div><p>从桌面图标打开后，可联网准备资源。不安装也可以体验。</p><button class="text-button" id="install-close" type="button">知道了</button></dialog>
    </div><p id="installed">已从主屏幕打开。横屏体验更完整。</p>
   </div>
  </section>
@@ -221,7 +227,7 @@ dialog p{margin:9px 0;color:var(--quiet)}#direct-new{color:var(--seal);display:i
  const android=/Android/i.test(ua),apple=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1),wechat=/MicroMessenger/i.test(ua);
  const help=document.getElementById('install'),quick=document.getElementById('install-quick'),button=document.getElementById('install-now');
  if(standalone){document.body.classList.add('app');return}
- if(apple){document.body.classList.add('ios');document.getElementById('install-label').textContent='iPhone · 添加到主屏幕';document.getElementById('ios-steps').hidden=false;document.getElementById('android-guide').hidden=true}
+ if(apple){document.body.classList.add('ios');document.getElementById('install-label').textContent=(/iPad/i.test(ua)||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1)?'iPad':'iPhone')+' · 添加到主屏幕';document.getElementById('ios-steps').hidden=false;document.getElementById('android-guide').hidden=true}
  if(android)document.getElementById('ios-guide').hidden=true;
  if(wechat){hint('请先在右上角选择用系统浏览器打开。');document.getElementById('ios-steps').hidden=true;document.body.classList.remove('ios');return}
  function hint(s){quick.textContent=s;quick.hidden=false}
@@ -242,19 +248,20 @@ dialog p{margin:9px 0;color:var(--quiet)}#direct-new{color:var(--seal);display:i
   try{
    await request.prompt();
    const choice=await request.userChoice;
-   if(choice?.outcome==='accepted'&&!installed)hint('\u8bf7\u6309\u7cfb\u7edf\u63d0\u793a\u5b8c\u6210\u5b89\u88c5\uff0c\u4e4b\u540e\u4ece\u624b\u673a\u684c\u9762\u6253\u5f00\u201c\u4e00\u9685\u201d\u3002');
+   if(choice?.outcome==='accepted'&&!installed)hint('\u8bf7\u6309\u7cfb\u7edf\u63d0\u793a\u5b8c\u6210\u5b89\u88c5\uff0c\u4e4b\u540e\u4ece\u624b\u673a\u684c\u9762\u6253\u5f00\u201c\u5c0f\u5bb6\u201d\u3002');
   }catch{if(!installed)hint(manual)}
   finally{busy=false}
  });
  addEventListener('appinstalled',event=>{
   if(!event.isTrusted)return;
-  installed=true;hideButton();hint('\u5df2\u5b89\u88c5\uff0c\u8bf7\u4ece\u624b\u673a\u684c\u9762\u6253\u5f00\u201c\u4e00\u9685\u201d\u3002');
+  installed=true;hideButton();hint('\u5df2\u5b89\u88c5\uff0c\u8bf7\u4ece\u624b\u673a\u684c\u9762\u6253\u5f00\u201c\u5c0f\u5bb6\u201d\u3002');
  });
 })();
 
 (function(){
 'use strict';
-const PROFILES={"landscape":{"version":"3eae5c8db1ea3092a144825578546264a3d10e29492424b717fa79675c8b4d5d","entry":"play-90d7d0c930fb99.html","totalBytes":66951156,"count":70},"portrait":{"version":"da88c53ff367de52607797da7d2d928496bb5ce4356cf6038cb8d68b1e064d53","entry":"play-30b64977b21699.html","totalBytes":53352094,"count":70}},SHELL='prepare-sw-84cace1b030468.js',tag='gold-prepare-G-v1',$=id=>document.getElementById(id),start=$('prepare-start'),pause=$('prepare-pause'),play=$('prepare-play'),select=$('prepare-profile'),bar=$('prepare-bar'),status=$('prepare-status'),copy=$('prepare-copy'),group=$('prepare-groups'),direct=$('prepare-direct');
+const PROFILES={"landscape":{"version":"7406851d657e4c46dad22cacc751b9bd99d9837154d00a8d2beb63eb777f2838","entry":"play-5bf95a4498ad01.html","totalBytes":66954158,"count":70},"portrait":{"version":"7b1189f3809cbd7e870dbbe9f11504101616f955cdbab36683be5eac63c77d2c","entry":"play-b345bc65672882.html","totalBytes":53355096,"count":70}},SHELL='prepare-sw-5bb89059542ac0.js',tag='gold-prepare-G-v1',$=id=>document.getElementById(id),start=$('prepare-start'),pause=$('prepare-pause'),play=$('prepare-play'),select=$('prepare-profile'),bar=$('prepare-bar'),status=$('prepare-status'),copy=$('prepare-copy'),group=$('prepare-groups'),direct=$('prepare-direct');
+const lpPrepareTablet=(()=>{const u=navigator.userAgent||"",p=navigator.platform||"",tp=navigator.maxTouchPoints||0,isApple=/iPad/i.test(u)||((/Macintosh/i.test(u)||/Mac/i.test(p))&&tp>1),isAndroid=/(?:Android|Linux arm)/i.test(u+" "+p)&&tp>0,edge=Math.min(screen.width||innerWidth,screen.height||innerHeight);return isApple||isAndroid&&edge>=600})();
 let state=null,reg=null,pollPending=false,userActionBusy=null,initialized=false,ready=false,profile='landscape',checkedProfile=null,generation=0,passiveVersion=0,diagnosis={};
 const mb=n=>(n/1000000).toFixed(2)+' MB';
 const notice=s=>status.textContent=s;
@@ -278,7 +285,7 @@ async function change(){const next=select.value;if(!initialized||userActionBusy|
  try{await checkSelection()}catch(e){notice(e.message+'；请重新准备。')}finally{endAction(id)}
 }
 async function poll(){if(pollPending||userActionBusy||!reg||!initialized)return;pollPending=true;const t=passiveTicket();try{let s=await rpc('STATUS');if(passiveCurrent(t))paint(s)}catch(e){if(passiveCurrent(t))notice(e.message+'；可重新进入准备页查看已保存部分')}finally{pollPending=false}}
-async function verifyAndPlay(){if(userActionBusy||!initialized||!ready)return;if((profile==='landscape')!==(innerWidth>=innerHeight)){generation++;notice(profile==='landscape'?'请先横过手机，或在右下设置切换竖屏。':'请先竖起手机，或在右下设置切换横屏。');return}
+async function verifyAndPlay(){if(userActionBusy||!initialized||!ready)return;if(!lpPrepareTablet&&(profile==='landscape')!==(innerWidth>=innerHeight)){generation++;notice(profile==='landscape'?'请先横屏，或在右下设置切换竖屏。':'请先竖屏，或在右下设置切换横屏。');return}
  const id=beginAction('verify','正在确认所有必要资源，请稍候');if(id===null)return;const sw=navigator.serviceWorker?.controller;let leaving=false;try{const p=profile,s=await rpc('VERIFY',{expectedProfile:p,expectedVersion:PROFILES[p].version,operationGeneration:id},180000);if(submittedMismatch(id,p,s,sw))throw Error('仍有未校验资源或画幅版本不匹配');let u=new URL(s.entry,location.href);u.searchParams.set('__goldPack',s.version);u.searchParams.set('frame',p);location.href=u.href;leaving=true}
  catch(e){if(userActionBusy?.id!==id||generation!==id)return;if(sw!==navigator.serviceWorker?.controller||!correctController()){if(!correctController()){onControllerChange();return}ready=false;if(state)state={...state,ready:false};notice('准备引擎连接已变化，请重新检查准备页。');return}ready=false;if(state)state={...state,ready:false};notice(e.message+'；请重新准备。')}finally{if(!leaving)endAction(id)}
 }

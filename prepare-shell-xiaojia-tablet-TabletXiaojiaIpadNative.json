@@ -1,0 +1,59 @@
+{
+  "worker": "prepare-sw-5bb89059542ac0.js",
+  "files": [
+    {
+      "path": "prepare.html",
+      "mime": "text/html; charset=utf-8",
+      "size": 39330,
+      "sha256": "75b134b83a06f60ebb45f8cd5e351fc06194dd9f670d7834706ac8ebc842b747"
+    },
+    {
+      "path": "prepare-core-dfa984b7f817ba.js",
+      "mime": "application/javascript",
+      "size": 2512,
+      "sha256": "dfa984b7f817ba99aa85343cb91e53b4ecdde1d6087652bd09d65b3898d33ba4"
+    },
+    {
+      "path": "prepare-manifest-landscape.json",
+      "mime": "application/json",
+      "size": 41327,
+      "sha256": "6b87cad78c3b4f4b275c9b1e24d62f83efe01f421061050d0a9d7e02ad707950"
+    },
+    {
+      "path": "prepare-manifest-portrait.json",
+      "mime": "application/json",
+      "size": 39697,
+      "sha256": "9fc635a87c7d925236e5eae1d9fb40581d8e084ab195ebc688e5070cca4de00b"
+    },
+    {
+      "path": "mobile.html",
+      "mime": "text/html; charset=utf-8",
+      "size": 481,
+      "sha256": "f5a3d25edde2b8bb25b524565cbee87013164e5c8dcaf41f1869628b10769937"
+    },
+    {
+      "path": "home.webmanifest",
+      "mime": "application/manifest+json",
+      "size": 682,
+      "sha256": "74455753c1e73d716c8c2df327b1ecdf1f0babf3bd1e3b4f409457ba6987d938"
+    },
+    {
+      "path": "icon-180.png",
+      "mime": "image/png",
+      "size": 7004,
+      "sha256": "a189ef3a50657988b03a53d006c1d548ef765de1e5fea0e152c915ff2c706d05"
+    },
+    {
+      "path": "icon-192.png",
+      "mime": "image/png",
+      "size": 8535,
+      "sha256": "bbd57a1b22ec6fdbead13c6832294b0fcb26d858a338db9c000f9bca90105050"
+    },
+    {
+      "path": "icon-512.png",
+      "mime": "image/png",
+      "size": 32319,
+      "sha256": "f8f62cbf2211684219dd5c8aeab40d8ac297fe9d4b9f4e076a59c3de8625cb25"
+    }
+  ]
+}
